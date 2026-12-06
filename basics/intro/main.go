@@ -6,4 +6,5 @@ package main
 func main() {
 	runLearnToRunCode()
 	runBugExercise()
+	runStronglyTypedExercise()
 }
