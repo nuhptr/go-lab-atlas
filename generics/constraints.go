@@ -10,17 +10,17 @@ import (
  * chargeForLineItem mengurangi saldo pelanggan berdasarkan biaya item baru yang memenuhi
  * constraint interface lineItem, lalu menambahkan item tersebut ke daftar item yang sudah ada.
  */
-func chargeForLineItem[LineItemType lineItem](newItem LineItemType, existingItems []LineItemType, balance float64) ([]LineItemType, float64, error) {
+func chargeForLineItem[LineItemType lineItem](itemBaru LineItemType, daftarItemSebelumnya []LineItemType, saldoSaatIni float64) ([]LineItemType, float64, error) {
 	// Memanggil GetCost() dijamin aman pada waktu kompilasi karena constraint lineItem.
-	remainingBalance := balance - newItem.GetCost()
+	sisaSaldo := saldoSaatIni - itemBaru.GetCost()
 
-	if remainingBalance < 0 {
+	if sisaSaldo < 0 {
 		return nil, 0, errors.New("insufficient funds")
 	}
 
-	updatedItems := append(existingItems, newItem)
+	daftarItemTerbaru := append(daftarItemSebelumnya, itemBaru)
 
-	return updatedItems, remainingBalance, nil
+	return daftarItemTerbaru, sisaSaldo, nil
 }
 
 /**
@@ -45,19 +45,19 @@ type subscriptionPlan struct {
 /**
  * GetName mengembalikan nama deskriptif paket langganan berdasarkan intervalnya.
  */
-func (plan subscriptionPlan) GetName() string {
-	return fmt.Sprintf("%s subscription", plan.interval)
+func (paketLangganan subscriptionPlan) GetName() string {
+	return fmt.Sprintf("%s subscription", paketLangganan.interval)
 }
 
 /**
  * GetCost menghitung biaya langganan berdasarkan interval bulanan atau tahunan.
  */
-func (plan subscriptionPlan) GetCost() float64 {
-	if plan.interval == "monthly" {
+func (paketLangganan subscriptionPlan) GetCost() float64 {
+	if paketLangganan.interval == "monthly" {
 		return 25.00
 	}
 
-	if plan.interval == "yearly" {
+	if paketLangganan.interval == "yearly" {
 		return 250.00
 	}
 
@@ -76,35 +76,35 @@ type oneTimeUsagePlan struct {
 /**
  * GetName mengembalikan nama paket kuota sekali pakai beserta jumlah kuota emailnya.
  */
-func (usagePlan oneTimeUsagePlan) GetName() string {
-	return fmt.Sprintf("one time usage plan with %v emails", usagePlan.numEmailsAllowed)
+func (paketKuota oneTimeUsagePlan) GetName() string {
+	return fmt.Sprintf("one time usage plan with %v emails", paketKuota.numEmailsAllowed)
 }
 
 /**
  * GetCost menghitung total biaya paket sekali pakai dengan tarif 0.03 per email.
  */
-func (usagePlan oneTimeUsagePlan) GetCost() float64 {
-	const costPerEmail = 0.03
+func (paketKuota oneTimeUsagePlan) GetCost() float64 {
+	const biayaPerEmail = 0.03
 
-	return float64(usagePlan.numEmailsAllowed) * costPerEmail
+	return float64(paketKuota.numEmailsAllowed) * biayaPerEmail
 }
 
 /**
  * testChargeForLineItem menjalankan simulasi penagihan item generik dan menampilkan
  * sisa saldo atau pesan error ketika saldo tidak mencukupi.
  */
-func testChargeForLineItem[LineItemType lineItem](newItem LineItemType, existingItems []LineItemType, balance float64) {
+func testChargeForLineItem[LineItemType lineItem](itemBaru LineItemType, daftarItemSebelumnya []LineItemType, saldoSaatIni float64) {
 	fmt.Println(" --- ")
-	fmt.Printf("Charging customer for a '%s', current balance is %v...\n", newItem.GetName(), balance)
+	fmt.Printf("Charging customer for a '%s', current balance is %v...\n", itemBaru.GetName(), saldoSaatIni)
 
-	updatedItems, remainingBalance, chargeError := chargeForLineItem(newItem, existingItems, balance)
-	if chargeError != nil {
-		fmt.Printf("Got error: %v\n", chargeError)
+	daftarItemTerbaru, sisaSaldo, galatPenagihan := chargeForLineItem(itemBaru, daftarItemSebelumnya, saldoSaatIni)
+	if galatPenagihan != nil {
+		fmt.Printf("Got error: %v\n", galatPenagihan)
 
 		return
 	}
 
-	fmt.Printf("New balance is: %v. Total number of line items is now %v\n", remainingBalance, len(updatedItems))
+	fmt.Printf("New balance is: %v. Total number of line items is now %v\n", sisaSaldo, len(daftarItemTerbaru))
 }
 
 /**

@@ -9,11 +9,11 @@ import (
  * biaya dalam format dua desimal dan nomor penerima.
  * Konsep Go: pemformatan string error yang informatif menggunakan fmt.Sprintf.
  */
-func getSMSErrorString(cost float64, recipient string) string {
+func getSMSErrorString(biaya float64, penerima string) string {
 	// Menggunakan verb %.2f untuk memformat angka desimal hingga dua angka di belakang koma.
 	return fmt.Sprintf("SMS that costs $%.2f to be sent to '%v' can not be sent",
-		cost,
-		recipient,
+		biaya,
+		penerima,
 	)
 }
 
@@ -21,9 +21,9 @@ func getSMSErrorString(cost float64, recipient string) string {
  * testSMSErrorString mencetak string error hasil pemformatan beserta garis pemisah.
  * Konsep Go: pemisahan fungsi pembentuk pesan error dari logika pencetakan.
  */
-func testSMSErrorString(cost float64, recipient string) {
-	formattedErrorMessage := getSMSErrorString(cost, recipient)
-	fmt.Println(formattedErrorMessage)
+func testSMSErrorString(biaya float64, penerima string) {
+	pesanGalatTerformat := getSMSErrorString(biaya, penerima)
+	fmt.Println(pesanGalatTerformat)
 	fmt.Println("====================================")
 }
 

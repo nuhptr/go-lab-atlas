@@ -19,22 +19,22 @@ type deletableUser struct {
 /**
  * deleteIfNecessary memeriksa apakah pengguna ada di dalam map dan dijadwalkan
  * untuk dihapus; jika ya, kunci tersebut dihapus dari map menggunakan delete().
- * Konsep Go: comma-ok idiom (targetUser, exists := users[name]) dan mutasi map.
+ * Konsep Go: comma-ok idiom (penggunaTarget, tersedia := petaPengguna[namaPengguna]) dan mutasi map.
  */
-func deleteIfNecessary(users map[string]deletableUser, name string) (deleted bool, deleteError error) {
+func deleteIfNecessary(petaPengguna map[string]deletableUser, namaPengguna string) (berhasilDihapus bool, galatPenghapusan error) {
 	// Menggunakan comma-ok idiom untuk memastikan kunci benar-benar ada di dalam map.
-	targetUser, exists := users[name]
-	if !exists {
+	penggunaTarget, tersedia := petaPengguna[namaPengguna]
+	if !tersedia {
 		return false, errors.New("not found")
 	}
 
 	// Jika pengguna tidak dijadwalkan untuk dihapus, pertahankan datanya di map.
-	if !targetUser.scheduledForDeletion {
+	if !penggunaTarget.scheduledForDeletion {
 		return false, nil
 	}
 
 	// Menghapus entri dari map secara langsung karena map bersifat reference type.
-	delete(users, name)
+	delete(petaPengguna, namaPengguna)
 
 	return true, nil
 }
@@ -43,24 +43,24 @@ func deleteIfNecessary(users map[string]deletableUser, name string) (deleted boo
  * testDeleteIfNecessary menjalankan pengujian penghapusan bersyarat terhadap
  * satu nama pengguna dan mencetak status hasil operasinya.
  */
-func testDeleteIfNecessary(users map[string]deletableUser, name string) {
-	fmt.Printf("Attempting to delete %s...\n", name)
+func testDeleteIfNecessary(petaPengguna map[string]deletableUser, namaPengguna string) {
+	fmt.Printf("Attempting to delete %s...\n", namaPengguna)
 	defer fmt.Println("====================================")
 
-	deleted, deleteError := deleteIfNecessary(users, name)
-	if deleteError != nil {
-		fmt.Println(deleteError)
+	berhasilDihapus, galatPenghapusan := deleteIfNecessary(petaPengguna, namaPengguna)
+	if galatPenghapusan != nil {
+		fmt.Println(galatPenghapusan)
 
 		return
 	}
 
-	if deleted {
-		fmt.Println("Deleted:", name)
+	if berhasilDihapus {
+		fmt.Println("Deleted:", namaPengguna)
 
 		return
 	}
 
-	fmt.Println("Did not delete:", name)
+	fmt.Println("Did not delete:", namaPengguna)
 }
 
 /**
@@ -68,7 +68,7 @@ func testDeleteIfNecessary(users map[string]deletableUser, name string) {
  * lalu mencetak sisa kunci map dalam urutan alfabetis yang konsisten.
  */
 func runMutatingMapsExercise() {
-	users := map[string]deletableUser{
+	petaPengguna := map[string]deletableUser{
 		"john": {
 			name:                 "john",
 			number:               18965554631,
@@ -91,23 +91,23 @@ func runMutatingMapsExercise() {
 		},
 	}
 
-	testDeleteIfNecessary(users, "john")
-	testDeleteIfNecessary(users, "musk")
-	testDeleteIfNecessary(users, "santa")
-	testDeleteIfNecessary(users, "kade")
+	testDeleteIfNecessary(petaPengguna, "john")
+	testDeleteIfNecessary(petaPengguna, "musk")
+	testDeleteIfNecessary(petaPengguna, "santa")
+	testDeleteIfNecessary(petaPengguna, "kade")
 
 	// Mengumpulkan dan mengurutkan kunci map karena iterasi map di Go tidak terurut.
-	keys := []string{}
+	daftarKunci := []string{}
 
-	for name := range users {
-		keys = append(keys, name)
+	for namaPengguna := range petaPengguna {
+		daftarKunci = append(daftarKunci, namaPengguna)
 	}
 
-	sort.Strings(keys)
+	sort.Strings(daftarKunci)
 
 	fmt.Println("Final map keys:")
 
-	for _, name := range keys {
-		fmt.Println(" - ", name)
+	for _, namaPengguna := range daftarKunci {
+		fmt.Println(" - ", namaPengguna)
 	}
 }

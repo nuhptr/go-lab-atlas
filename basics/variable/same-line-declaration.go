@@ -8,8 +8,8 @@ import "fmt"
  */
 func runSameLineDeclarationExercise() {
 	// Deklarasi dua variabel dengan tipe berbeda (float64 dan string) dalam satu baris.
-	averageOpenRate, displayMessage := .23, "is the average open rate for email campaigns."
+	rataRataTingkatBuka, pesanTampilan := .23, "is the average open rate for email campaigns."
 
-	// fmt.Println mencetak nilai dari variabel averageOpenRate dan displayMessage ke konsol.
-	fmt.Println(averageOpenRate, displayMessage)
+	// fmt.Println mencetak nilai dari variabel rataRataTingkatBuka dan pesanTampilan ke konsol.
+	fmt.Println(rataRataTingkatBuka, pesanTampilan)
 }

@@ -8,34 +8,34 @@ import (
 /**
  * removeProfanitySafely menyensor kata-kata kurang pantas melalui pointer string
  * dengan pemeriksaan nil terlebih dahulu agar tidak menyebabkan runtime panic.
- * Konsep Go: nil pointer guard sebelum melakukan dereference (*message).
+ * Konsep Go: nil pointer guard sebelum melakukan dereference (*pointerPesan).
  */
-func removeProfanitySafely(message *string) {
+func removeProfanitySafely(pointerPesan *string) {
 	// Menghindari nil pointer dereference panic jika pemanggil mengirim nil.
-	if message == nil {
+	if pointerPesan == nil {
 		return
 	}
 
-	messageValue := *message
-	messageValue = strings.ReplaceAll(messageValue, "dang", "****")
-	messageValue = strings.ReplaceAll(messageValue, "shoot", "*****")
-	messageValue = strings.ReplaceAll(messageValue, "heck", "****")
-	*message = messageValue
+	isiPesan := *pointerPesan
+	isiPesan = strings.ReplaceAll(isiPesan, "dang", "****")
+	isiPesan = strings.ReplaceAll(isiPesan, "shoot", "*****")
+	isiPesan = strings.ReplaceAll(isiPesan, "heck", "****")
+	*pointerPesan = isiPesan
 }
 
 /**
  * testRemoveProfanitySafely menguji penyensoran pesan termasuk kasus string kosong
  * yang disimulasikan sebagai pointer nil.
  */
-func testRemoveProfanitySafely(messages []string) {
-	for _, message := range messages {
-		if message == "" {
+func testRemoveProfanitySafely(daftarPesan []string) {
+	for _, pesan := range daftarPesan {
+		if pesan == "" {
 			// Mengirim nil secara eksplisit untuk memverifikasi keamanan fungsi.
 			removeProfanitySafely(nil)
 			fmt.Println("nil message detected")
 		} else {
-			removeProfanitySafely(&message)
-			fmt.Println(message)
+			removeProfanitySafely(&pesan)
+			fmt.Println(pesan)
 		}
 	}
 }
@@ -45,7 +45,7 @@ func testRemoveProfanitySafely(messages []string) {
  * untuk mendemonstrasikan penanganan nil dereference yang aman.
  */
 func runNilDereferenceExercise() {
-	firstMessages := []string{
+	daftarPesanPertama := []string{
 		"well shoot, this is awful",
 		"",
 		"dang robots",
@@ -53,7 +53,7 @@ func runNilDereferenceExercise() {
 		"",
 	}
 
-	secondMessages := []string{
+	daftarPesanKedua := []string{
 		"well shoot",
 		"",
 		"Allan is going straight to heck",
@@ -61,6 +61,6 @@ func runNilDereferenceExercise() {
 		"",
 	}
 
-	testRemoveProfanitySafely(firstMessages)
-	testRemoveProfanitySafely(secondMessages)
+	testRemoveProfanitySafely(daftarPesanPertama)
+	testRemoveProfanitySafely(daftarPesanKedua)
 }

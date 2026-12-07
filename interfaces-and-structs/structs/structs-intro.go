@@ -17,9 +17,9 @@ type basicMessageToSend struct {
  * data struct basicMessageToSend yang diberikan.
  * Konsep Go: melewatkan struct sebagai parameter fungsi (pass by value).
  */
-func testBasicMessage(messagePayload basicMessageToSend) {
+func testBasicMessage(dataPesan basicMessageToSend) {
 	// Mengakses field struct menggunakan operator titik (dot notation).
-	fmt.Printf("Sending message: '%s' to: %v\n", messagePayload.message, messagePayload.phoneNumber)
+	fmt.Printf("Sending message: '%s' to: %v\n", dataPesan.message, dataPesan.phoneNumber)
 	fmt.Println("====================================")
 }
 

@@ -21,35 +21,35 @@ type readWriteCounter struct {
  * increment menambah nilai penghitung untuk kunci tertentu dengan kunci tulis eksklusif.
  * Hanya satu penulis yang diizinkan masuk dan seluruh pembaca akan menunggu hingga Unlock dipanggil.
  */
-func (counter readWriteCounter) increment(key string) {
+func (penghitung readWriteCounter) increment(kunci string) {
 	// Lock mengambil kunci tulis eksklusif pada RWMutex.
-	counter.mutex.Lock()
-	defer counter.mutex.Unlock()
+	penghitung.mutex.Lock()
+	defer penghitung.mutex.Unlock()
 
-	counter.slowIncrement(key)
+	penghitung.slowIncrement(kunci)
 }
 
 /**
  * value membaca nilai penghitung untuk kunci tertentu menggunakan kunci baca (RLock).
  * Beberapa pembaca dapat memanggil metode ini secara paralel tanpa saling memblokir.
  */
-func (counter readWriteCounter) value(key string) int {
+func (penghitung readWriteCounter) value(kunci string) int {
 	// RLock mengambil kunci baca bersama yang memperbolehkan pembaca lain masuk secara simultan.
-	counter.mutex.RLock()
-	defer counter.mutex.RUnlock()
+	penghitung.mutex.RLock()
+	defer penghitung.mutex.RUnlock()
 
-	return counter.counts[key]
+	return penghitung.counts[kunci]
 }
 
 /**
  * slowIncrement mensimulasikan pembaruan map yang memerlukan waktu untuk memverifikasi
  * bahwa proteksi kunci tulis RWMutex mencegah data race.
  */
-func (counter readWriteCounter) slowIncrement(key string) {
-	currentCount := counter.counts[key]
+func (penghitung readWriteCounter) slowIncrement(kunci string) {
+	jumlahSaatIni := penghitung.counts[kunci]
 	time.Sleep(time.Microsecond)
-	currentCount++
-	counter.counts[key] = currentCount
+	jumlahSaatIni++
+	penghitung.counts[kunci] = jumlahSaatIni
 }
 
 /**
@@ -65,39 +65,39 @@ type readWriteEmailCase struct {
  * testReadWriteCounter menjalankan penambahan konkuren lalu membaca seluruh nilai
  * di bawah perlindungan RLock untuk mendemonstrasikan pembacaan bersamaan pada RWMutex.
  */
-func testReadWriteCounter(counter readWriteCounter, emailCases []readWriteEmailCase) {
-	uniqueEmails := make(map[string]struct{})
-	var waitGroup sync.WaitGroup
+func testReadWriteCounter(penghitung readWriteCounter, daftarKasusEmail []readWriteEmailCase) {
+	emailUnik := make(map[string]struct{})
+	var grupTunggu sync.WaitGroup
 
-	for _, emailCase := range emailCases {
-		uniqueEmails[emailCase.email] = struct{}{}
+	for _, kasusEmail := range daftarKasusEmail {
+		emailUnik[kasusEmail.email] = struct{}{}
 
-		for index := 0; index < emailCase.count; index++ {
-			waitGroup.Add(1)
+		for indeks := 0; indeks < kasusEmail.count; indeks++ {
+			grupTunggu.Add(1)
 
-			go func(currentCase readWriteEmailCase) {
-				counter.increment(currentCase.email)
-				waitGroup.Done()
-			}(emailCase)
+			go func(kasusSaatIni readWriteEmailCase) {
+				penghitung.increment(kasusSaatIni.email)
+				grupTunggu.Done()
+			}(kasusEmail)
 		}
 	}
 
-	waitGroup.Wait()
+	grupTunggu.Wait()
 
-	sortedEmails := make([]string, 0, len(uniqueEmails))
+	daftarEmailTerurut := make([]string, 0, len(emailUnik))
 
-	for email := range uniqueEmails {
-		sortedEmails = append(sortedEmails, email)
+	for alamatEmail := range emailUnik {
+		daftarEmailTerurut = append(daftarEmailTerurut, alamatEmail)
 	}
 
-	sort.Strings(sortedEmails)
+	sort.Strings(daftarEmailTerurut)
 
 	// Mengambil RLock luar sambil tetap memanggil value() yang juga memakai RLock (aman pada RWMutex).
-	counter.mutex.RLock()
-	defer counter.mutex.RUnlock()
+	penghitung.mutex.RLock()
+	defer penghitung.mutex.RUnlock()
 
-	for _, email := range sortedEmails {
-		fmt.Printf("Email: %s has %d emails\n", email, counter.value(email))
+	for _, alamatEmail := range daftarEmailTerurut {
+		fmt.Printf("Email: %s has %d emails\n", alamatEmail, penghitung.value(alamatEmail))
 	}
 
 	fmt.Println("=====================================")
@@ -108,12 +108,12 @@ func testReadWriteCounter(counter readWriteCounter, emailCases []readWriteEmailC
  * untuk memperlihatkan penggunaan sync.RWMutex pada skenario banyak pembaca dan penulis.
  */
 func runReadWriteMutexExercise() {
-	counter := readWriteCounter{
+	penghitung := readWriteCounter{
 		counts: make(map[string]int),
 		mutex:  &sync.RWMutex{},
 	}
 
-	testReadWriteCounter(counter, []readWriteEmailCase{
+	testReadWriteCounter(penghitung, []readWriteEmailCase{
 		{
 			email: "john@example.com",
 			count: 23,
@@ -132,7 +132,7 @@ func runReadWriteMutexExercise() {
 		},
 	})
 
-	testReadWriteCounter(counter, []readWriteEmailCase{
+	testReadWriteCounter(penghitung, []readWriteEmailCase{
 		{
 			email: "kaden@example.com",
 			count: 23,

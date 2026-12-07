@@ -20,35 +20,35 @@ type mutexCounter struct {
  * increment menambah nilai penghitung untuk kunci tertentu secara thread-safe.
  * Mengunci mutex sebelum memodifikasi map dan melepaskannya lewat defer agar aman dari deadlock.
  */
-func (counter mutexCounter) increment(key string) {
+func (penghitung mutexCounter) increment(kunci string) {
 	// Mengunci akses eksklusif agar hanya satu goroutine yang dapat menulis pada satu waktu.
-	counter.mutex.Lock()
-	defer counter.mutex.Unlock()
+	penghitung.mutex.Lock()
+	defer penghitung.mutex.Unlock()
 
-	counter.slowIncrement(key)
+	penghitung.slowIncrement(kunci)
 }
 
 /**
  * value membaca nilai penghitung untuk kunci tertentu secara thread-safe.
  * Menggunakan Lock dan Unlock penuh karena sync.Mutex tidak membedakan kunci baca dan tulis.
  */
-func (counter mutexCounter) value(key string) int {
-	counter.mutex.Lock()
-	defer counter.mutex.Unlock()
+func (penghitung mutexCounter) value(kunci string) int {
+	penghitung.mutex.Lock()
+	defer penghitung.mutex.Unlock()
 
-	return counter.counts[key]
+	return penghitung.counts[kunci]
 }
 
 /**
  * slowIncrement mensimulasikan operasi pembaruan data yang lambat agar potensi
  * race condition mudah terlihat jika tidak dilindungi oleh mutex.
  */
-func (counter mutexCounter) slowIncrement(key string) {
-	currentCount := counter.counts[key]
+func (penghitung mutexCounter) slowIncrement(kunci string) {
+	jumlahSaatIni := penghitung.counts[kunci]
 	// Jeda singkat mensimulasikan proses baca-ubah-tulis yang rentan terhadap data race.
 	time.Sleep(time.Microsecond)
-	currentCount++
-	counter.counts[key] = currentCount
+	jumlahSaatIni++
+	penghitung.counts[kunci] = jumlahSaatIni
 }
 
 /**
@@ -64,37 +64,37 @@ type emailCountCase struct {
  * testMutexCounter menjalankan banyak goroutine secara bersamaan untuk menambah
  * penghitung email lalu mencetak hasil akhir yang terurut berdasarkan alamat email.
  */
-func testMutexCounter(counter mutexCounter, emailCases []emailCountCase) {
-	uniqueEmails := make(map[string]struct{})
-	var waitGroup sync.WaitGroup
+func testMutexCounter(penghitung mutexCounter, daftarKasusEmail []emailCountCase) {
+	emailUnik := make(map[string]struct{})
+	var grupTunggu sync.WaitGroup
 
-	for _, emailCase := range emailCases {
-		uniqueEmails[emailCase.email] = struct{}{}
+	for _, kasusEmail := range daftarKasusEmail {
+		emailUnik[kasusEmail.email] = struct{}{}
 
-		for index := 0; index < emailCase.count; index++ {
-			waitGroup.Add(1)
+		for indeks := 0; indeks < kasusEmail.count; indeks++ {
+			grupTunggu.Add(1)
 
 			// Meluncurkan goroutine baru untuk setiap penambahan guna menguji keamanan konkuren.
-			go func(currentCase emailCountCase) {
-				counter.increment(currentCase.email)
-				waitGroup.Done()
-			}(emailCase)
+			go func(kasusSaatIni emailCountCase) {
+				penghitung.increment(kasusSaatIni.email)
+				grupTunggu.Done()
+			}(kasusEmail)
 		}
 	}
 
 	// Menunggu seluruh goroutine selesai sebelum membaca hasil akhir.
-	waitGroup.Wait()
+	grupTunggu.Wait()
 
-	sortedEmails := make([]string, 0, len(uniqueEmails))
+	daftarEmailTerurut := make([]string, 0, len(emailUnik))
 
-	for email := range uniqueEmails {
-		sortedEmails = append(sortedEmails, email)
+	for alamatEmail := range emailUnik {
+		daftarEmailTerurut = append(daftarEmailTerurut, alamatEmail)
 	}
 
-	sort.Strings(sortedEmails)
+	sort.Strings(daftarEmailTerurut)
 
-	for _, email := range sortedEmails {
-		fmt.Printf("Email: %s has %d emails\n", email, counter.value(email))
+	for _, alamatEmail := range daftarEmailTerurut {
+		fmt.Printf("Email: %s has %d emails\n", alamatEmail, penghitung.value(alamatEmail))
 	}
 
 	fmt.Println("=====================================")
@@ -105,12 +105,12 @@ func testMutexCounter(counter mutexCounter, emailCases []emailCountCase) {
  * memperlihatkan bagaimana sync.Mutex mencegah race condition pada map.
  */
 func runMutexExercise() {
-	counter := mutexCounter{
+	penghitung := mutexCounter{
 		counts: make(map[string]int),
 		mutex:  &sync.Mutex{},
 	}
 
-	testMutexCounter(counter, []emailCountCase{
+	testMutexCounter(penghitung, []emailCountCase{
 		{
 			email: "john@example.com",
 			count: 23,
@@ -129,7 +129,7 @@ func runMutexExercise() {
 		},
 	})
 
-	testMutexCounter(counter, []emailCountCase{
+	testMutexCounter(penghitung, []emailCountCase{
 		{
 			email: "kaden@example.com",
 			count: 23,

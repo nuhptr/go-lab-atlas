@@ -9,17 +9,17 @@ import (
  * nilai interface assertionExpense menggunakan type assertion secara aman.
  * Konsep Go: comma-ok type assertion (nilai, cocok := interfaceValue.(TipeKonkret)).
  */
-func getAssertionExpenseReport(expenseItem assertionExpense) (string, float64) {
+func getAssertionExpenseReport(dataPengeluaran assertionExpense) (string, float64) {
 	// Memeriksa apakah tipe konkret di balik interface adalah assertionEmail.
-	emailExpense, isEmail := expenseItem.(assertionEmail)
-	if isEmail {
-		return emailExpense.toAddress, emailExpense.cost()
+	pengeluaranEmail, apakahEmail := dataPengeluaran.(assertionEmail)
+	if apakahEmail {
+		return pengeluaranEmail.toAddress, pengeluaranEmail.cost()
 	}
 
 	// Memeriksa apakah tipe konkret di balik interface adalah assertionSMS.
-	smsExpense, isSMS := expenseItem.(assertionSMS)
-	if isSMS {
-		return smsExpense.toPhoneNumber, smsExpense.cost()
+	pengeluaranSMS, apakahSMS := dataPengeluaran.(assertionSMS)
+	if apakahSMS {
+		return pengeluaranSMS.toPhoneNumber, pengeluaranSMS.cost()
 	}
 
 	return "", 0.0
@@ -29,31 +29,31 @@ func getAssertionExpenseReport(expenseItem assertionExpense) (string, float64) {
  * cost menghitung biaya pengiriman email berdasarkan status langganan dan panjang isi pesan.
  * Konsep Go: implementasi interface assertionExpense pada struct assertionEmail.
  */
-func (emailExpense assertionEmail) cost() float64 {
-	if !emailExpense.isSubscribed {
-		return float64(len(emailExpense.body)) * .05
+func (pengeluaranEmail assertionEmail) cost() float64 {
+	if !pengeluaranEmail.isSubscribed {
+		return float64(len(pengeluaranEmail.body)) * .05
 	}
 
-	return float64(len(emailExpense.body)) * .01
+	return float64(len(pengeluaranEmail.body)) * .01
 }
 
 /**
  * cost menghitung biaya pengiriman SMS berdasarkan status langganan dan panjang isi pesan.
  * Konsep Go: implementasi interface assertionExpense pada struct assertionSMS.
  */
-func (smsExpense assertionSMS) cost() float64 {
-	if !smsExpense.isSubscribed {
-		return float64(len(smsExpense.body)) * .1
+func (pengeluaranSMS assertionSMS) cost() float64 {
+	if !pengeluaranSMS.isSubscribed {
+		return float64(len(pengeluaranSMS.body)) * .1
 	}
 
-	return float64(len(smsExpense.body)) * .03
+	return float64(len(pengeluaranSMS.body)) * .03
 }
 
 /**
  * cost mengembalikan biaya nol untuk tipe pengeluaran yang tidak valid.
  * Konsep Go: implementasi interface assertionExpense pada struct kosong.
  */
-func (invalidExpense assertionInvalidExpense) cost() float64 {
+func (pengeluaranTidakValid assertionInvalidExpense) cost() float64 {
 	return 0.0
 }
 
@@ -97,23 +97,23 @@ type assertionInvalidExpense struct{}
  * rata-rata jumlah pesan per tahun.
  * Konsep Go: pemanfaatan interface untuk perhitungan umum tanpa memeriksa tipe konkret.
  */
-func estimateAssertionYearlyCost(expenseItem assertionExpense, averageMessagesPerYear int) float64 {
-	return expenseItem.cost() * float64(averageMessagesPerYear)
+func estimateAssertionYearlyCost(dataPengeluaran assertionExpense, rataRataPesanPerTahun int) float64 {
+	return dataPengeluaran.cost() * float64(rataRataPesanPerTahun)
 }
 
 /**
  * testTypeAssertion mencetak laporan biaya pengeluaran sesuai tipe konkretnya.
  * Konsep Go: kombinasi pemanggilan fungsi type assertion dan pemeriksaan tipe.
  */
-func testTypeAssertion(expenseItem assertionExpense) {
-	address, totalCost := getAssertionExpenseReport(expenseItem)
+func testTypeAssertion(dataPengeluaran assertionExpense) {
+	alamatTujuan, totalBiaya := getAssertionExpenseReport(dataPengeluaran)
 
-	switch expenseItem.(type) {
+	switch dataPengeluaran.(type) {
 	case assertionEmail:
-		fmt.Printf("Report: The email going to %s will cost: %.2f\n", address, totalCost)
+		fmt.Printf("Report: The email going to %s will cost: %.2f\n", alamatTujuan, totalBiaya)
 		fmt.Println("====================================")
 	case assertionSMS:
-		fmt.Printf("Report: The sms going to %s will cost: %.2f\n", address, totalCost)
+		fmt.Printf("Report: The sms going to %s will cost: %.2f\n", alamatTujuan, totalBiaya)
 		fmt.Println("====================================")
 	default:
 		fmt.Println("Report: Invalid expense")

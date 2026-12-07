@@ -6,30 +6,30 @@ import "fmt"
  * printReports mencetak laporan biaya setiap pesan dengan meneruskan anonymous function
  * secara langsung sebagai argumen kalkulator biaya ke printCostReport.
  */
-func printReports(messages []string) {
-	for _, message := range messages {
+func printReports(daftarPesan []string) {
+	for _, pesan := range daftarPesan {
 		// Fungsi anonim didefinisikan langsung di tempat pemanggilan tanpa nama fungsi.
-		printCostReport(func(messageText string) int {
-			return len(messageText) * 2
-		}, message)
+		printCostReport(func(teksPesan string) int {
+			return len(teksPesan) * 2
+		}, pesan)
 	}
 }
 
 /**
  * testAnonymousFunctions menjalankan pengujian printReports untuk daftar pesan tertentu.
  */
-func testAnonymousFunctions(messages []string) {
+func testAnonymousFunctions(daftarPesan []string) {
 	defer fmt.Println("====================================")
-	printReports(messages)
+	printReports(daftarPesan)
 }
 
 /**
- * printCostReport menghitung biaya sebuah pesan menggunakan fungsi costCalculator
+ * printCostReport menghitung biaya sebuah pesan menggunakan fungsi penghitungBiaya
  * lalu mencetak teks pesan beserta biayanya dalam satuan sen.
  */
-func printCostReport(costCalculator func(string) int, message string) {
-	cost := costCalculator(message)
-	fmt.Printf(`Message: "%s" Cost: %v cents`, message, cost)
+func printCostReport(penghitungBiaya func(string) int, pesan string) {
+	biaya := penghitungBiaya(pesan)
+	fmt.Printf(`Message: "%s" Cost: %v cents`, pesan, biaya)
 	fmt.Println()
 }
 

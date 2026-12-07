@@ -8,11 +8,11 @@ import "fmt"
  */
 func runTypeSizesExercise() {
 	// Literal desimal secara default bertipe float64.
-	accountAge := 2.6
+	usiaAkun := 2.6
 
 	// Mengonversi float64 ke int akan membuang angka di belakang koma (2.6 menjadi 2, bukan dibulatkan).
-	accountAgeInt := int(accountAge)
+	usiaAkunBilanganBulat := int(usiaAkun)
 
 	// Menampilkan nilai sebelum dan sesudah konversi tipe.
-	fmt.Printf("accountAge: %v, accountAgeInt: %v\n", accountAge, accountAgeInt)
+	fmt.Printf("usiaAkun: %v, usiaAkunBilanganBulat: %v\n", usiaAkun, usiaAkunBilanganBulat)
 }

@@ -7,12 +7,12 @@ import "fmt"
  * daftar kata pesan, dan mengembalikan -1 jika tidak ditemukan.
  * Konsep Go: perulangan for-range untuk membaca indeks dan elemen slice secara ringkas.
  */
-func indexOfFirstBadWord(messageWords []string, badWords []string) int {
-	for wordIndex, word := range messageWords {
-		// Menggunakan blank identifier (_) karena indeks badWords tidak diperlukan.
-		for _, badWord := range badWords {
-			if word == badWord {
-				return wordIndex
+func indexOfFirstBadWord(daftarKataPesan []string, daftarKataTerlarang []string) int {
+	for indeksKata, kata := range daftarKataPesan {
+		// Menggunakan blank identifier (_) karena indeks daftarKataTerlarang tidak diperlukan.
+		for _, kataTerlarang := range daftarKataTerlarang {
+			if kata == kataTerlarang {
+				return indeksKata
 			}
 		}
 	}
@@ -24,15 +24,15 @@ func indexOfFirstBadWord(messageWords []string, badWords []string) int {
  * testIndexOfFirstBadWord memindai sebuah pesan terhadap daftar kata terlarang
  * lalu mencetak indeks hasil pencariannya.
  */
-func testIndexOfFirstBadWord(messageWords []string, badWords []string) {
-	foundIndex := indexOfFirstBadWord(messageWords, badWords)
-	fmt.Printf("Scanning message: %v for bad words:\n", messageWords)
+func testIndexOfFirstBadWord(daftarKataPesan []string, daftarKataTerlarang []string) {
+	indeksDitemukan := indexOfFirstBadWord(daftarKataPesan, daftarKataTerlarang)
+	fmt.Printf("Scanning message: %v for bad words:\n", daftarKataPesan)
 
-	for _, badWord := range badWords {
-		fmt.Println(` -`, badWord)
+	for _, kataTerlarang := range daftarKataTerlarang {
+		fmt.Println(` -`, kataTerlarang)
 	}
 
-	fmt.Printf("Index: %v\n", foundIndex)
+	fmt.Printf("Index: %v\n", indeksDitemukan)
 	fmt.Println("====================================")
 }
 
@@ -41,13 +41,13 @@ func testIndexOfFirstBadWord(messageWords []string, badWords []string) {
  * menggunakan perulangan for-range.
  */
 func runRangeLoopExercise() {
-	badWords := []string{"crap", "shoot", "dang", "frick"}
-	messageWords := []string{"hey", "there", "john"}
-	testIndexOfFirstBadWord(messageWords, badWords)
+	daftarKataTerlarang := []string{"crap", "shoot", "dang", "frick"}
+	daftarKataPesan := []string{"hey", "there", "john"}
+	testIndexOfFirstBadWord(daftarKataPesan, daftarKataTerlarang)
 
-	messageWords = []string{"ugh", "oh", "my", "frick"}
-	testIndexOfFirstBadWord(messageWords, badWords)
+	daftarKataPesan = []string{"ugh", "oh", "my", "frick"}
+	testIndexOfFirstBadWord(daftarKataPesan, daftarKataTerlarang)
 
-	messageWords = []string{"what", "the", "shoot", "I", "hate", "that", "crap"}
-	testIndexOfFirstBadWord(messageWords, badWords)
+	daftarKataPesan = []string{"what", "the", "shoot", "I", "hate", "that", "crap"}
+	testIndexOfFirstBadWord(daftarKataPesan, daftarKataTerlarang)
 }

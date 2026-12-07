@@ -25,13 +25,13 @@ type embeddedUser struct {
 /**
  * testEmbeddedSender menampilkan data pengirim dengan mengakses field hasil promosi
  * dari embedded struct secara langsung.
- * Konsep Go: promoted fields (senderProfile.name dan senderProfile.number).
+ * Konsep Go: promoted fields (profilPengirim.name dan profilPengirim.number).
  */
-func testEmbeddedSender(senderProfile messageSender) {
+func testEmbeddedSender(profilPengirim messageSender) {
 	// Field name dan number dapat diakses langsung dari messageSender berkat struct embedding.
-	fmt.Println("Sender name:", senderProfile.name)
-	fmt.Println("Sender number:", senderProfile.number)
-	fmt.Println("Sender rateLimit:", senderProfile.rateLimit)
+	fmt.Println("Sender name:", profilPengirim.name)
+	fmt.Println("Sender number:", profilPengirim.number)
+	fmt.Println("Sender rateLimit:", profilPengirim.rateLimit)
 	fmt.Println("====================================")
 }
 

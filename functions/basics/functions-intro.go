@@ -6,17 +6,17 @@ import "fmt"
  * concat menggabungkan dua string menjadi satu string baru sebagai latihan
  * deklarasi parameter dan nilai kembalian (return value) pada fungsi Go.
  */
-func concat(firstString string, secondString string) string {
+func concat(teksPertama string, teksKedua string) string {
 	// Operator + pada string menggabungkan kedua teks secara berurutan.
-	return firstString + secondString
+	return teksPertama + teksKedua
 }
 
 /**
  * testConcat menjalankan pengujian fungsi concat lalu mencetak hasil penggabungan
  * dua string ke terminal.
  */
-func testConcat(firstString string, secondString string) {
-	fmt.Println(concat(firstString, secondString))
+func testConcat(teksPertama string, teksKedua string) {
+	fmt.Println(concat(teksPertama, teksKedua))
 }
 
 /**

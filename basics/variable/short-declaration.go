@@ -7,19 +7,19 @@ import "fmt"
  */
 func runShortDeclarationExercise() {
 	// Deklarasi variabel dengan tipe data string menggunakan short declaration.
-	name := "John Doe"
+	nama := "John Doe"
 
 	// Deklarasi variabel dengan tipe data int menggunakan short declaration.
-	age := 30
+	usia := 30
 
 	// Deklarasi variabel dengan tipe data float64 menggunakan short declaration.
-	height := 1.75
+	tinggiBadan := 1.75
 
 	// Deklarasi variabel dengan tipe data bool menggunakan short declaration.
-	isStudent := true
+	apakahPelajar := true
 
 	// fmt.Printf memformat output dengan verb: %s (string), %d (integer), %.2f (float dengan 2 desimal), %t (boolean).
 	fmt.Printf(
-		"Name: %s, Age: %d, Height: %.2f, Is Student: %t\n", name, age, height, isStudent,
+		"Name: %s, Age: %d, Height: %.2f, Is Student: %t\n", nama, usia, tinggiBadan, apakahPelajar,
 	)
 }

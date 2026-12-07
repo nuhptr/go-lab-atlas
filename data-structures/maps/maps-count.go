@@ -11,35 +11,35 @@ import (
  * ke dalam map[string]int.
  * Konsep Go: pola frequency counter menggunakan map dan pemeriksaan keberadaan kunci.
  */
-func getUserIDCounts(userIdentifiers []string) map[string]int {
-	countMap := map[string]int{}
+func getUserIDCounts(daftarPengenalPengguna []string) map[string]int {
+	petaJumlah := map[string]int{}
 
-	for _, identifier := range userIdentifiers {
+	for _, pengenalPengguna := range daftarPengenalPengguna {
 		// Menginisialisasi nilai awal 0 secara eksplisit jika kunci belum terdaftar.
-		if _, exists := countMap[identifier]; !exists {
-			countMap[identifier] = 0
+		if _, tersedia := petaJumlah[pengenalPengguna]; !tersedia {
+			petaJumlah[pengenalPengguna] = 0
 		}
 
-		// Menambah jumlah kemunculan identifier saat ini.
-		countMap[identifier]++
+		// Menambah jumlah kemunculan pengenal pengguna saat ini.
+		petaJumlah[pengenalPengguna]++
 	}
 
-	return countMap
+	return petaJumlah
 }
 
 /**
  * testUserIDCounts menjalankan penghitungan frekuensi pada kumpulan identifier
  * dan menampilkan hasil jumlah kemunculan untuk beberapa kunci pilihan.
  */
-func testUserIDCounts(userIdentifiers []string, selectedIdentifiers []string) {
-	fmt.Printf("Generating counts for %v user IDs...\n", len(userIdentifiers))
+func testUserIDCounts(daftarPengenalPengguna []string, daftarPengenalPilihan []string) {
+	fmt.Printf("Generating counts for %v user IDs...\n", len(daftarPengenalPengguna))
 
-	counts := getUserIDCounts(userIdentifiers)
+	hasilHitung := getUserIDCounts(daftarPengenalPengguna)
 	fmt.Println("Counts from select IDs:")
 
-	for _, selectedKey := range selectedIdentifiers {
-		countValue := counts[selectedKey]
-		fmt.Printf(" - %s: %d\n", selectedKey, countValue)
+	for _, kunciPilihan := range daftarPengenalPilihan {
+		jumlahKemunculan := hasilHitung[kunciPilihan]
+		fmt.Printf(" - %s: %d\n", kunciPilihan, jumlahKemunculan)
 	}
 
 	fmt.Println("=====================================")
@@ -50,17 +50,17 @@ func testUserIDCounts(userIdentifiers []string, selectedIdentifiers []string) {
  * untuk mendemonstrasikan penghitungan frekuensi menggunakan map.
  */
 func runMapsCountExercise() {
-	userIdentifiers := []string{}
+	daftarPengenalPengguna := []string{}
 
-	for index := 0; index < 10000; index++ {
-		hashWriter := md5.New()
-		_, _ = io.WriteString(hashWriter, fmt.Sprint(index))
-		hexKey := fmt.Sprintf("%x", hashWriter.Sum(nil))
-		// Mengambil dua karakter heksadesimal pertama sebagai bucket identifier.
-		userIdentifiers = append(userIdentifiers, hexKey[:2])
+	for indeks := 0; indeks < 10000; indeks++ {
+		penulisHash := md5.New()
+		_, _ = io.WriteString(penulisHash, fmt.Sprint(indeks))
+		kunciHeksadesimal := fmt.Sprintf("%x", penulisHash.Sum(nil))
+		// Mengambil dua karakter heksadesimal pertama sebagai bucket pengenal.
+		daftarPengenalPengguna = append(daftarPengenalPengguna, kunciHeksadesimal[:2])
 	}
 
-	testUserIDCounts(userIdentifiers, []string{"00", "ff", "dd"})
-	testUserIDCounts(userIdentifiers, []string{"aa", "12", "32"})
-	testUserIDCounts(userIdentifiers, []string{"bb", "33"})
+	testUserIDCounts(daftarPengenalPengguna, []string{"00", "ff", "dd"})
+	testUserIDCounts(daftarPengenalPengguna, []string{"aa", "12", "32"})
+	testUserIDCounts(daftarPengenalPengguna, []string{"bb", "33"})
 }

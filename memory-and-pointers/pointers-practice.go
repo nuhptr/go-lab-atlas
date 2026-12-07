@@ -7,29 +7,29 @@ import (
 
 /**
  * removeProfanity menyensor kata-kata kurang pantas secara langsung pada nilai
- * string yang ditunjuk oleh pointer message.
- * Konsep Go: dereference pointer (*message) untuk membaca dan memodifikasi nilai asli di memori.
+ * string yang ditunjuk oleh pointer pointerPesan.
+ * Konsep Go: dereference pointer (*pointerPesan) untuk membaca dan memodifikasi nilai asli di memori.
  */
-func removeProfanity(message *string) {
+func removeProfanity(pointerPesan *string) {
 	// Membaca nilai string asli dari alamat memori yang ditunjuk pointer.
-	messageValue := *message
-	messageValue = strings.ReplaceAll(messageValue, "dang", "****")
-	messageValue = strings.ReplaceAll(messageValue, "shoot", "*****")
-	messageValue = strings.ReplaceAll(messageValue, "heck", "****")
+	isiPesan := *pointerPesan
+	isiPesan = strings.ReplaceAll(isiPesan, "dang", "****")
+	isiPesan = strings.ReplaceAll(isiPesan, "shoot", "*****")
+	isiPesan = strings.ReplaceAll(isiPesan, "heck", "****")
 	// Menulis kembali hasil sensor ke alamat memori asli melalui pointer.
-	*message = messageValue
+	*pointerPesan = isiPesan
 }
 
 /**
- * testRemoveProfanity meneruskan alamat memori (&message) dari setiap pesan
+ * testRemoveProfanity meneruskan alamat memori (&pesan) dari setiap pesan
  * ke removeProfanity dan mencetak hasil modifikasi in-place.
  * Konsep Go: operator address-of (&) untuk membuat pointer ke sebuah variabel.
  */
-func testRemoveProfanity(messages []string) {
-	for _, message := range messages {
-		// Mengirim pointer ke variabel message agar fungsi dapat mengubah isinya langsung.
-		removeProfanity(&message)
-		fmt.Println(message)
+func testRemoveProfanity(daftarPesan []string) {
+	for _, pesan := range daftarPesan {
+		// Mengirim pointer ke variabel pesan agar fungsi dapat mengubah isinya langsung.
+		removeProfanity(&pesan)
+		fmt.Println(pesan)
 	}
 }
 
@@ -38,18 +38,18 @@ func testRemoveProfanity(messages []string) {
  * mendemonstrasikan mutasi string melalui pointer.
  */
 func runPointersPracticeExercise() {
-	firstMessages := []string{
+	daftarPesanPertama := []string{
 		"well shoot, this is awful",
 		"dang robots",
 		"dang them to heck",
 	}
 
-	secondMessages := []string{
+	daftarPesanKedua := []string{
 		"well shoot",
 		"Allan is going straight to heck",
 		"dang... that's a tough break",
 	}
 
-	testRemoveProfanity(firstMessages)
-	testRemoveProfanity(secondMessages)
+	testRemoveProfanity(daftarPesanPertama)
+	testRemoveProfanity(daftarPesanKedua)
 }

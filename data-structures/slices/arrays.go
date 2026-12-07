@@ -3,9 +3,9 @@ package main
 import "fmt"
 
 const (
-	retryFirst  = "click here to sign up"
-	retrySecond = "pretty please click here"
-	retryThird  = "we beg you to sign up"
+	pesanPercobaanPertama = "click here to sign up"
+	pesanPercobaanKedua   = "pretty please click here"
+	pesanPercobaanKetiga  = "we beg you to sign up"
 )
 
 /**
@@ -16,9 +16,9 @@ const (
 func getArrayMessageWithRetries() [3]string {
 	// Mengembalikan literal array dengan panjang pasti 3 elemen string.
 	return [3]string{
-		retryFirst,
-		retrySecond,
-		retryThird,
+		pesanPercobaanPertama,
+		pesanPercobaanKedua,
+		pesanPercobaanKetiga,
 	}
 }
 
@@ -27,26 +27,26 @@ func getArrayMessageWithRetries() [3]string {
  * hingga penerima merespons pada indeks tertentu atau seluruh percobaan gagal.
  * Konsep Go: iterasi array dengan len() dan kontrol alur break.
  */
-func sendArrayMessage(recipientName string, doneAtIndex int) {
-	fmt.Printf("sending to %v...", recipientName)
+func sendArrayMessage(namaPenerima string, indeksRespons int) {
+	fmt.Printf("sending to %v...", namaPenerima)
 	fmt.Println()
 
 	// Mengambil array pesan percobaan ulang berukuran tetap.
-	messages := getArrayMessageWithRetries()
+	daftarPesan := getArrayMessageWithRetries()
 
-	for index := 0; index < len(messages); index++ {
-		messageText := messages[index]
-		fmt.Printf(`sending: "%v"`, messageText)
+	for indeks := 0; indeks < len(daftarPesan); indeks++ {
+		teksPesan := daftarPesan[indeks]
+		fmt.Printf(`sending: "%v"`, teksPesan)
 		fmt.Println()
 
 		// Jika indeks saat ini cocok dengan titik respons, hentikan pengiriman.
-		if index == doneAtIndex {
+		if indeks == indeksRespons {
 			fmt.Println("they responded!")
 			break
 		}
 
 		// Jika sudah mencapai pesan terakhir tanpa respons, tandai gagal total.
-		if index == len(messages)-1 {
+		if indeks == len(daftarPesan)-1 {
 			fmt.Println("complete failure")
 		}
 	}

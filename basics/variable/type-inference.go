@@ -7,6 +7,6 @@ import "fmt"
  */
 func runTypeInferenceExercise() {
 	// %T digunakan untuk mencetak tipe data dari variabel.
-	penniesPerText := 0.02
-	fmt.Printf("The type of penniesPerText is %T\n:", penniesPerText)
+	biayaSenPerPesan := 0.02
+	fmt.Printf("The type of biayaSenPerPesan is %T\n", biayaSenPerPesan)
 }

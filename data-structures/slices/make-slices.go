@@ -7,17 +7,17 @@ import "fmt"
  * dan mengembalikannya dalam slice float64 baru.
  * Konsep Go: alokasi slice tanpa array eksplisit menggunakan fungsi bawaan make().
  */
-func getMessageCosts(messages []string) []float64 {
+func getMessageCosts(daftarPesan []string) []float64 {
 	// Mengalokasikan slice dengan panjang awal sesuai jumlah pesan agar tidak perlu realokasi.
-	messageCosts := make([]float64, len(messages))
+	daftarBiayaPesan := make([]float64, len(daftarPesan))
 
-	for index := 0; index < len(messages); index++ {
+	for indeks := 0; indeks < len(daftarPesan); indeks++ {
 		// Mengonversi panjang pesan ke float64 lalu mengalikannya dengan tarif per karakter.
-		messageCost := float64(len(messages[index])) * 0.01
-		messageCosts[index] = messageCost
+		biayaPesan := float64(len(daftarPesan[indeks])) * 0.01
+		daftarBiayaPesan[indeks] = biayaPesan
 	}
 
-	return messageCosts
+	return daftarBiayaPesan
 }
 
 /**
@@ -25,18 +25,18 @@ func getMessageCosts(messages []string) []float64 {
  * untuk memverifikasi hasil perhitungan getMessageCosts.
  * Konsep Go: iterasi dua slice paralel menggunakan indeks.
  */
-func testMessageCosts(messages []string) {
-	costs := getMessageCosts(messages)
+func testMessageCosts(daftarPesan []string) {
+	daftarBiaya := getMessageCosts(daftarPesan)
 	fmt.Println("Messages:")
 
-	for index := 0; index < len(messages); index++ {
-		fmt.Printf(" - %v\n", messages[index])
+	for indeks := 0; indeks < len(daftarPesan); indeks++ {
+		fmt.Printf(" - %v\n", daftarPesan[indeks])
 	}
 
 	fmt.Println("Costs:")
 
-	for index := 0; index < len(costs); index++ {
-		fmt.Printf(" - %.2f\n", costs[index])
+	for indeks := 0; indeks < len(daftarBiaya); indeks++ {
+		fmt.Printf(" - %.2f\n", daftarBiaya[indeks])
 	}
 
 	fmt.Println("===== END REPORT =====")

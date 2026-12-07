@@ -6,9 +6,9 @@ import (
 )
 
 const (
-	logDeleted  = "user deleted"
-	logNotFound = "user not found"
-	logAdmin    = "admin deleted"
+	catatanDihapus        = "user deleted"
+	catatanTidakDitemukan = "user not found"
+	catatanAdminDihapus   = "admin deleted"
 )
 
 /**
@@ -25,32 +25,32 @@ type user struct {
  * logAndDelete menghapus pengguna dari map secara tertunda menggunakan defer
  * sekaligus mengembalikan pesan log berdasarkan status keberadaan dan peran pengguna.
  */
-func logAndDelete(users map[string]user, name string) (logMessage string) {
+func logAndDelete(daftarPengguna map[string]user, namaPengguna string) (pesanLog string) {
 	// defer menunda eksekusi delete hingga tepat sebelum fungsi logAndDelete selesai mengembalikan nilai.
-	defer delete(users, name)
+	defer delete(daftarPengguna, namaPengguna)
 
-	foundUser, exists := users[name]
+	penggunaDitemukan, tersedia := daftarPengguna[namaPengguna]
 
-	if !exists {
-		return logNotFound
+	if !tersedia {
+		return catatanTidakDitemukan
 	}
 
-	if foundUser.admin {
-		return logAdmin
+	if penggunaDitemukan.admin {
+		return catatanAdminDihapus
 	}
 
-	return logDeleted
+	return catatanDihapus
 }
 
 /**
  * testDefer menjalankan pengujian logAndDelete untuk satu nama pengguna dan
  * mencetak hasil log penghapusannya.
  */
-func testDefer(users map[string]user, name string) {
-	fmt.Printf("Attempting to delete %s...\n", name)
+func testDefer(daftarPengguna map[string]user, namaPengguna string) {
+	fmt.Printf("Attempting to delete %s...\n", namaPengguna)
 	defer fmt.Println("====================================")
-	logMessage := logAndDelete(users, name)
-	fmt.Println("Log:", logMessage)
+	pesanLog := logAndDelete(daftarPengguna, namaPengguna)
+	fmt.Println("Log:", pesanLog)
 }
 
 /**
@@ -58,7 +58,7 @@ func testDefer(users map[string]user, name string) {
  * data pengguna selalu berjalan pada setiap jalur return fungsi.
  */
 func runDeferExercise() {
-	users := map[string]user{
+	daftarPengguna := map[string]user{
 		"john": {
 			name:   "john",
 			number: 18965554631,
@@ -82,36 +82,36 @@ func runDeferExercise() {
 	}
 
 	fmt.Println("Initial users:")
-	usersSorted := []string{}
+	daftarNamaTerurut := []string{}
 
-	for name := range users {
-		usersSorted = append(usersSorted, name)
+	for namaPengguna := range daftarPengguna {
+		daftarNamaTerurut = append(daftarNamaTerurut, namaPengguna)
 	}
 
 	// Mengurutkan kunci map agar urutan output selalu konsisten.
-	sort.Strings(usersSorted)
+	sort.Strings(daftarNamaTerurut)
 
-	for _, name := range usersSorted {
-		fmt.Println(" -", name)
+	for _, namaPengguna := range daftarNamaTerurut {
+		fmt.Println(" -", namaPengguna)
 	}
 
 	fmt.Println("====================================")
 
-	testDefer(users, "john")
-	testDefer(users, "santa")
-	testDefer(users, "kade")
+	testDefer(daftarPengguna, "john")
+	testDefer(daftarPengguna, "santa")
+	testDefer(daftarPengguna, "kade")
 
 	fmt.Println("Final users:")
-	usersSorted = []string{}
+	daftarNamaTerurut = []string{}
 
-	for name := range users {
-		usersSorted = append(usersSorted, name)
+	for namaPengguna := range daftarPengguna {
+		daftarNamaTerurut = append(daftarNamaTerurut, namaPengguna)
 	}
 
-	sort.Strings(usersSorted)
+	sort.Strings(daftarNamaTerurut)
 
-	for _, name := range usersSorted {
-		fmt.Println(" -", name)
+	for _, namaPengguna := range daftarNamaTerurut {
+		fmt.Println(" -", namaPengguna)
 	}
 
 	fmt.Println("====================================")

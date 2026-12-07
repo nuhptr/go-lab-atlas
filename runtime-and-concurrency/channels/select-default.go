@@ -10,12 +10,12 @@ import (
  * Cabang default pada select membuat pembacaan bersifat non-blocking sehingga program
  * tetap melakukan pekerjaan tunggu sambil menanti sinyal waktu berikutnya.
  */
-func saveBackups(snapshotTicker, saveAfter <-chan time.Time) {
+func saveBackups(penghitungSnapshot, batasWaktuSimpan <-chan time.Time) {
 	for {
 		select {
-		case <-snapshotTicker:
+		case <-penghitungSnapshot:
 			takeSnapshot()
-		case <-saveAfter:
+		case <-batasWaktuSimpan:
 			saveSnapshot()
 
 			return
@@ -54,11 +54,11 @@ func waitForData() {
  */
 func testSaveBackups() {
 	// Menggunakan time.NewTicker dengan defer Stop() untuk menghindari kebocoran resource ticker.
-	ticker := time.NewTicker(80 * time.Millisecond)
-	defer ticker.Stop()
+	penghitungWaktu := time.NewTicker(80 * time.Millisecond)
+	defer penghitungWaktu.Stop()
 
-	saveAfter := time.After(280 * time.Millisecond)
-	saveBackups(ticker.C, saveAfter)
+	batasWaktuSimpan := time.After(280 * time.Millisecond)
+	saveBackups(penghitungWaktu.C, batasWaktuSimpan)
 	fmt.Println("===========================")
 }
 

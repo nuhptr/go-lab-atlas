@@ -6,16 +6,16 @@ import "fmt"
  * sumNumbers menjumlahkan sejumlah argumen angka bertipe float64 yang jumlahnya dinamis.
  * Konsep Go: fungsi variadic (...float64) yang menerima argumen sebagai slice.
  */
-func sumNumbers(numbers ...float64) float64 {
-	totalSum := 0.0
+func sumNumbers(daftarAngka ...float64) float64 {
+	jumlahTotal := 0.0
 
 	// Parameter variadic diperlakukan seperti slice biasa di dalam tubuh fungsi.
-	for index := 0; index < len(numbers); index++ {
-		number := numbers[index]
-		totalSum += number
+	for indeks := 0; indeks < len(daftarAngka); indeks++ {
+		angka := daftarAngka[indeks]
+		jumlahTotal += angka
 	}
 
-	return totalSum
+	return jumlahTotal
 }
 
 /**
@@ -23,11 +23,11 @@ func sumNumbers(numbers ...float64) float64 {
  * dan mencetak laporan total tagihan bulanan.
  * Konsep Go: meneruskan slice ke fungsi variadic dengan sintaks slice...
  */
-func testSumNumbers(numbers ...float64) {
-	// Operator spread (...) membongkar slice numbers menjadi argumen variadic individual.
-	total := sumNumbers(numbers...)
-	fmt.Printf("Summing %v costs...\n", len(numbers))
-	fmt.Printf("Bill for the month: %.2f\n", total)
+func testSumNumbers(daftarAngka ...float64) {
+	// Operator spread (...) membongkar slice daftarAngka menjadi argumen variadic individual.
+	totalTagihan := sumNumbers(daftarAngka...)
+	fmt.Printf("Summing %v costs...\n", len(daftarAngka))
+	fmt.Printf("Bill for the month: %.2f\n", totalTagihan)
 	fmt.Println("===== END REPORT =====")
 }
 

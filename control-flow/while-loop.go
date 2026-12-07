@@ -4,35 +4,35 @@ import "fmt"
 
 /**
  * getMaxMessagesToSend menghitung jumlah pesan maksimum yang bisa dikirim ketika
- * biaya pesan terus dikalikan dengan costMultiplier menggunakan gaya while-loop di Go.
+ * biaya pesan terus dikalikan dengan pengaliBiaya menggunakan gaya while-loop di Go.
  */
-func getMaxMessagesToSend(costMultiplier float64, maxCostInPennies int) int {
-	actualCostInPennies := 1.0
-	maxMessagesToSend := 0
+func getMaxMessagesToSend(pengaliBiaya float64, biayaMaksimumDalamSen int) int {
+	biayaAktualDalamSen := 1.0
+	jumlahMaksimumPesan := 0
 
 	// Go tidak memiliki kata kunci while; perulangan for dengan satu kondisi berfungsi seperti while.
-	for actualCostInPennies <= float64(maxCostInPennies) {
-		maxMessagesToSend++
-		actualCostInPennies *= costMultiplier
+	for biayaAktualDalamSen <= float64(biayaMaksimumDalamSen) {
+		jumlahMaksimumPesan++
+		biayaAktualDalamSen *= pengaliBiaya
 	}
 
-	return maxMessagesToSend
+	return jumlahMaksimumPesan
 }
 
 /**
  * testWhileLoop menjalankan pengujian fungsi getMaxMessagesToSend dan mencetak
  * faktor pengali, batas biaya maksimum, serta jumlah pesan yang dapat dikirim.
  */
-func testWhileLoop(costMultiplier float64, maxCostInPennies int) {
-	maxMessagesToSend := getMaxMessagesToSend(costMultiplier, maxCostInPennies)
+func testWhileLoop(pengaliBiaya float64, biayaMaksimumDalamSen int) {
+	jumlahMaksimumPesan := getMaxMessagesToSend(pengaliBiaya, biayaMaksimumDalamSen)
 	fmt.Printf("Multiplier: %v\n",
-		costMultiplier,
+		pengaliBiaya,
 	)
 	fmt.Printf("Max cost: %v\n",
-		maxCostInPennies,
+		biayaMaksimumDalamSen,
 	)
 	fmt.Printf("Max messages you can send: %v\n",
-		maxMessagesToSend,
+		jumlahMaksimumPesan,
 	)
 	fmt.Println("====================================")
 }

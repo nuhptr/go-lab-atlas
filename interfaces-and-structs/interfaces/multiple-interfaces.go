@@ -9,21 +9,21 @@ import (
  * status langganan pengirim.
  * Konsep Go: method untuk memenuhi interface printableExpense.
  */
-func (emailItem printableEmail) cost() float64 {
+func (dataEmail printableEmail) cost() float64 {
 	// Pengguna yang belum berlangganan dikenakan tarif lebih tinggi per karakter.
-	if !emailItem.isSubscribed {
-		return float64(len(emailItem.body)) * .05
+	if !dataEmail.isSubscribed {
+		return float64(len(dataEmail.body)) * .05
 	}
 
-	return float64(len(emailItem.body)) * .01
+	return float64(len(dataEmail.body)) * .01
 }
 
 /**
  * print menampilkan isi pesan email ke layar.
  * Konsep Go: method untuk memenuhi interface messagePrinter pada struct yang sama.
  */
-func (emailItem printableEmail) print() {
-	fmt.Println(emailItem.body)
+func (dataEmail printableEmail) print() {
+	fmt.Println(dataEmail.body)
 }
 
 /**
@@ -55,8 +55,8 @@ type printableEmail struct {
  * printMessage mencetak pesan melalui kontrak interface messagePrinter.
  * Konsep Go: fungsi yang hanya bergantung pada interface pencetakan.
  */
-func printMessage(printer messagePrinter) {
-	printer.print()
+func printMessage(pencetakPesan messagePrinter) {
+	pencetakPesan.print()
 }
 
 /**
@@ -64,9 +64,9 @@ func printMessage(printer messagePrinter) {
  * dua parameter interface terpisah yang dapat diisi oleh satu instance yang sama.
  * Konsep Go: multiple interfaces pada satu tipe konkret.
  */
-func testMultipleInterfaces(expenseItem printableExpense, printer messagePrinter) {
-	fmt.Printf("Printing with cost: $%.2f ...\n", expenseItem.cost())
-	printMessage(printer)
+func testMultipleInterfaces(dataPengeluaran printableExpense, pencetakPesan messagePrinter) {
+	fmt.Printf("Printing with cost: $%.2f ...\n", dataPengeluaran.cost())
+	printMessage(pencetakPesan)
 	fmt.Println("====================================")
 }
 
@@ -76,27 +76,27 @@ func testMultipleInterfaces(expenseItem printableExpense, printer messagePrinter
  */
 func runMultipleInterfacesExercise() {
 	// Satu nilai printableEmail memenuhi printableExpense sekaligus messagePrinter.
-	emailItem := printableEmail{
+	dataEmail := printableEmail{
 		isSubscribed: true,
 		body:         "hello there",
 	}
-	testMultipleInterfaces(emailItem, emailItem)
+	testMultipleInterfaces(dataEmail, dataEmail)
 
-	emailItem = printableEmail{
+	dataEmail = printableEmail{
 		isSubscribed: false,
 		body:         "I want my money back",
 	}
-	testMultipleInterfaces(emailItem, emailItem)
+	testMultipleInterfaces(dataEmail, dataEmail)
 
-	emailItem = printableEmail{
+	dataEmail = printableEmail{
 		isSubscribed: true,
 		body:         "Are you free for a chat?",
 	}
-	testMultipleInterfaces(emailItem, emailItem)
+	testMultipleInterfaces(dataEmail, dataEmail)
 
-	emailItem = printableEmail{
+	dataEmail = printableEmail{
 		isSubscribed: false,
 		body:         "This meeting could have been an email",
 	}
-	testMultipleInterfaces(emailItem, emailItem)
+	testMultipleInterfaces(dataEmail, dataEmail)
 }

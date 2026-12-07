@@ -9,15 +9,15 @@ import "fmt"
  */
 func printFizzBuzz() {
 	// Melakukan iterasi dari 1 sampai 100 inklusif menggunakan operator modulo (%).
-	for number := 1; number < 101; number++ {
-		if number%3 == 0 && number%5 == 0 {
+	for angka := 1; angka < 101; angka++ {
+		if angka%3 == 0 && angka%5 == 0 {
 			fmt.Println("fizzbuzz")
-		} else if number%3 == 0 {
+		} else if angka%3 == 0 {
 			fmt.Println("fizz")
-		} else if number%5 == 0 {
+		} else if angka%5 == 0 {
 			fmt.Println("buzz")
 		} else {
-			fmt.Println(number)
+			fmt.Println(angka)
 		}
 	}
 }

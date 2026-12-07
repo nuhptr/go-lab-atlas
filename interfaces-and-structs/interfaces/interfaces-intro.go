@@ -10,9 +10,9 @@ import (
  * method getMessage dari tipe apa pun yang memenuhi interface notificationMessage.
  * Konsep Go: polimorfisme melalui parameter bertipe interface.
  */
-func sendNotificationMessage(notification notificationMessage) {
+func sendNotificationMessage(notifikasi notificationMessage) {
 	// Memanggil method kontrak interface tanpa perlu mengetahui tipe konkretnya.
-	fmt.Println(notification.getMessage())
+	fmt.Println(notifikasi.getMessage())
 }
 
 /**
@@ -37,8 +37,8 @@ type birthdayMessage struct {
  * getMessage menyusun teks ucapan ulang tahun dengan format waktu RFC3339.
  * Konsep Go: implementasi method interface dengan value receiver.
  */
-func (birthday birthdayMessage) getMessage() string {
-	return fmt.Sprintf("Hi %s, it is your birthday on %s", birthday.recipientName, birthday.birthdayTime.Format(time.RFC3339))
+func (ucapanUlangTahun birthdayMessage) getMessage() string {
+	return fmt.Sprintf("Hi %s, it is your birthday on %s", ucapanUlangTahun.recipientName, ucapanUlangTahun.birthdayTime.Format(time.RFC3339))
 }
 
 /**
@@ -54,16 +54,16 @@ type sendingReport struct {
  * getMessage menyusun teks laporan pengiriman berdasarkan nama laporan dan total pengiriman.
  * Konsep Go: implementasi method interface dengan perilaku spesifik per tipe.
  */
-func (report sendingReport) getMessage() string {
-	return fmt.Sprintf(`Your "%s" report is ready. You've sent %v messages.`, report.reportName, report.numberOfSends)
+func (laporanPengiriman sendingReport) getMessage() string {
+	return fmt.Sprintf(`Your "%s" report is ready. You've sent %v messages.`, laporanPengiriman.reportName, laporanPengiriman.numberOfSends)
 }
 
 /**
  * testNotificationMessage menguji pengiriman pesan berbasis interface dan mencetak pembatas.
  * Konsep Go: fungsi helper generik terhadap kontrak interface.
  */
-func testNotificationMessage(notification notificationMessage) {
-	sendNotificationMessage(notification)
+func testNotificationMessage(notifikasi notificationMessage) {
+	sendNotificationMessage(notifikasi)
 	fmt.Println("====================================")
 }
 

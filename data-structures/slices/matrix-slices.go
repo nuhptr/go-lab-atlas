@@ -3,38 +3,38 @@ package main
 import "fmt"
 
 /**
- * createMatrix membentuk matriks perkalian dua dimensi berukuran rows x columns
+ * createMatrix membentuk matriks perkalian dua dimensi berukuran jumlahBaris x jumlahKolom
  * di mana setiap sel berisi hasil perkalian indeks baris dan kolom.
  * Konsep Go: slice di dalam slice ([][]int) untuk merepresentasikan struktur 2D.
  */
-func createMatrix(rows, columns int) [][]int {
-	matrix := [][]int{}
+func createMatrix(jumlahBaris, jumlahKolom int) [][]int {
+	matriks := [][]int{}
 
-	for rowIndex := 0; rowIndex < rows; rowIndex++ {
+	for indeksBaris := 0; indeksBaris < jumlahBaris; indeksBaris++ {
 		// Membuat slice baru untuk menampung elemen pada baris saat ini.
-		row := []int{}
+		baris := []int{}
 
-		for columnIndex := 0; columnIndex < columns; columnIndex++ {
-			row = append(row, rowIndex*columnIndex)
+		for indeksKolom := 0; indeksKolom < jumlahKolom; indeksKolom++ {
+			baris = append(baris, indeksBaris*indeksKolom)
 		}
 
 		// Menambahkan baris yang sudah terisi ke dalam matriks utama.
-		matrix = append(matrix, row)
+		matriks = append(matriks, baris)
 	}
 
-	return matrix
+	return matriks
 }
 
 /**
  * testCreateMatrix mencetak hasil matriks dua dimensi per baris
  * untuk berbagai ukuran dimensi.
  */
-func testCreateMatrix(rows, columns int) {
-	fmt.Printf("Creating %v x %v matrix...\n", rows, columns)
-	matrix := createMatrix(rows, columns)
+func testCreateMatrix(jumlahBaris, jumlahKolom int) {
+	fmt.Printf("Creating %v x %v matrix...\n", jumlahBaris, jumlahKolom)
+	matriks := createMatrix(jumlahBaris, jumlahKolom)
 
-	for rowIndex := 0; rowIndex < len(matrix); rowIndex++ {
-		fmt.Println(matrix[rowIndex])
+	for indeksBaris := 0; indeksBaris < len(matriks); indeksBaris++ {
+		fmt.Println(matriks[indeksBaris])
 	}
 
 	fmt.Println("===== END REPORT =====")

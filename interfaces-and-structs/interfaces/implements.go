@@ -29,8 +29,8 @@ type contractor struct {
  * getName mengembalikan nama pekerja kontrak.
  * Konsep Go: method receiver untuk memenuhi kontrak pertama interface employee.
  */
-func (worker contractor) getName() string {
-	return worker.name
+func (pekerjaKontrak contractor) getName() string {
+	return pekerjaKontrak.name
 }
 
 /**
@@ -38,9 +38,9 @@ func (worker contractor) getName() string {
  * per jam dan jumlah jam kerja per tahun.
  * Konsep Go: method receiver untuk memenuhi kontrak kedua interface employee.
  */
-func (worker contractor) getSalary() int {
+func (pekerjaKontrak contractor) getSalary() int {
 	// Gaji tahunan kontraktor diperoleh dari perkalian tarif per jam dengan jam kerja setahun.
-	return worker.hourlyPay * worker.hoursPerYear
+	return pekerjaKontrak.hourlyPay * pekerjaKontrak.hoursPerYear
 }
 
 /**
@@ -56,16 +56,16 @@ type fullTimeEmployee struct {
  * getSalary mengembalikan gaji tahunan tetap milik karyawan penuh waktu.
  * Konsep Go: implementasi method getSalary pada struct fullTimeEmployee.
  */
-func (worker fullTimeEmployee) getSalary() int {
-	return worker.salary
+func (karyawanTetap fullTimeEmployee) getSalary() int {
+	return karyawanTetap.salary
 }
 
 /**
  * getName mengembalikan nama karyawan penuh waktu.
  * Konsep Go: implementasi method getName pada struct fullTimeEmployee.
  */
-func (worker fullTimeEmployee) getName() string {
-	return worker.name
+func (karyawanTetap fullTimeEmployee) getName() string {
+	return karyawanTetap.name
 }
 
 /**
@@ -73,8 +73,8 @@ func (worker fullTimeEmployee) getName() string {
  * interface employee.
  * Konsep Go: konsumsi interface untuk memperlakukan berbagai tipe karyawan secara seragam.
  */
-func testEmployee(worker employee) {
-	fmt.Println(worker.getName(), worker.getSalary())
+func testEmployee(karyawan employee) {
+	fmt.Println(karyawan.getName(), karyawan.getSalary())
 	fmt.Println("====================================")
 }
 

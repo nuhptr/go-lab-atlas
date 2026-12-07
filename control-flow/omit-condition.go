@@ -6,15 +6,15 @@ import "fmt"
  * maxMessages menghitung jumlah maksimum pesan yang dapat dikirim sebelum total
  * biaya melebihi batas anggaran menggunakan perulangan for tanpa kondisi berhenti eksplisit.
  */
-func maxMessages(threshold float64) int {
-	totalCost := 0.0
+func maxMessages(ambangBatas float64) int {
+	totalBiaya := 0.0
 
 	// Kondisi di tengah loop dikosongkan sehingga loop berhenti melalui return di dalam if.
-	for index := 0; ; index++ {
-		totalCost += 1 + (float64(index) * 0.01)
+	for indeks := 0; ; indeks++ {
+		totalBiaya += 1 + (float64(indeks) * 0.01)
 
-		if totalCost > threshold {
-			return index
+		if totalBiaya > ambangBatas {
+			return indeks
 		}
 	}
 }
@@ -23,10 +23,10 @@ func maxMessages(threshold float64) int {
  * testMaxMessages menjalankan pengujian fungsi maxMessages untuk batas biaya
  * tertentu dan mencetak jumlah maksimum pesan yang dapat dikirim.
  */
-func testMaxMessages(threshold float64) {
-	fmt.Printf("Threshold: %.2f\n", threshold)
-	maximumMessages := maxMessages(threshold)
-	fmt.Printf("Maximum messages that can be sent: = %v\n", maximumMessages)
+func testMaxMessages(ambangBatas float64) {
+	fmt.Printf("Threshold: %.2f\n", ambangBatas)
+	jumlahMaksimumPesan := maxMessages(ambangBatas)
+	fmt.Printf("Maximum messages that can be sent: = %v\n", jumlahMaksimumPesan)
 	fmt.Println("===============================================================")
 }
 

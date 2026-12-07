@@ -6,42 +6,42 @@ import (
 )
 
 /**
- * getLogger menerapkan teknik function currying dengan menerima fungsi formatter
+ * getLogger menerapkan teknik function currying dengan menerima fungsi pemformat
  * dua string dan mengembalikan fungsi logger baru yang langsung mencetak hasilnya.
  */
-func getLogger(formatter func(string, string) string) func(string, string) {
-	// Fungsi yang dikembalikan menangkap parameter formatter melalui closure.
-	return func(first, second string) {
-		fmt.Println(formatter(first, second))
+func getLogger(pemformat func(string, string) string) func(string, string) {
+	// Fungsi yang dikembalikan menangkap parameter pemformat melalui closure.
+	return func(teksPertama, teksKedua string) {
+		fmt.Println(pemformat(teksPertama, teksKedua))
 	}
 }
 
 /**
- * testCurrying membuat logger menggunakan formatter yang diberikan lalu mencetak
- * setiap pesan error dalam daftar errorList.
+ * testCurrying membuat logger menggunakan pemformat yang diberikan lalu mencetak
+ * setiap pesan error dalam daftar daftarGalat.
  */
-func testCurrying(first string, errorList []error, formatter func(string, string) string) {
+func testCurrying(teksPertama string, daftarGalat []error, pemformat func(string, string) string) {
 	defer fmt.Println("====================================")
-	logger := getLogger(formatter)
+	pencatatLog := getLogger(pemformat)
 	fmt.Println("Logs:")
 
-	for _, currentError := range errorList {
-		logger(first, currentError.Error())
+	for _, galatSaatIni := range daftarGalat {
+		pencatatLog(teksPertama, galatSaatIni.Error())
 	}
 }
 
 /**
  * colonDelimit menggabungkan dua string dengan pemisah tanda titik dua (": ").
  */
-func colonDelimit(first, second string) string {
-	return first + ": " + second
+func colonDelimit(teksPertama, teksKedua string) string {
+	return teksPertama + ": " + teksKedua
 }
 
 /**
  * commaDelimit menggabungkan dua string dengan pemisah tanda koma (", ").
  */
-func commaDelimit(first, second string) string {
-	return first + ", " + second
+func commaDelimit(teksPertama, teksKedua string) string {
+	return teksPertama + ", " + teksKedua
 }
 
 /**
@@ -49,17 +49,17 @@ func commaDelimit(first, second string) string {
  * error server database dan server email menggunakan pemisah berbeda.
  */
 func runCurryingExercise() {
-	databaseErrors := []error{
+	daftarGalatBasisData := []error{
 		errors.New("out of memory"),
 		errors.New("cpu is pegged"),
 		errors.New("networking issue"),
 		errors.New("invalid syntax"),
 	}
-	testCurrying("Error on database server", databaseErrors, colonDelimit)
+	testCurrying("Error on database server", daftarGalatBasisData, colonDelimit)
 
-	mailErrors := []error{
+	daftarGalatEmail := []error{
 		errors.New("email too large"),
 		errors.New("non alphanumeric symbols found"),
 	}
-	testCurrying("Error on mail server", mailErrors, commaDelimit)
+	testCurrying("Error on mail server", daftarGalatEmail, commaDelimit)
 }
