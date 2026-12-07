@@ -19,37 +19,37 @@ type emailRecord struct {
  * boolean ke unbuffered channel. Menjalankan pengirim di goroutine mencegah deadlock
  * saat goroutine utama membaca hasil secara berurutan.
  */
-func filterOldEmails(emails []emailRecord) {
-	isOldChannel := make(chan bool)
+func filterOldEmails(daftarEmail []emailRecord) {
+	saluranEmailLama := make(chan bool)
 
 	// Pengiriman ke unbuffered channel dilakukan di goroutine terpisah agar tidak memblokir pembaca di goroutine utama.
 	go func() {
-		for _, currentEmail := range emails {
-			if currentEmail.date.Before(time.Date(2020, 0, 0, 0, 0, 0, 0, time.UTC)) {
-				isOldChannel <- true
+		for _, emailSaatIni := range daftarEmail {
+			if emailSaatIni.date.Before(time.Date(2020, 0, 0, 0, 0, 0, 0, time.UTC)) {
+				saluranEmailLama <- true
 				continue
 			}
 
-			isOldChannel <- false
+			saluranEmailLama <- false
 		}
 	}()
 
-	isOld := <-isOldChannel
-	fmt.Println("email 1 is old:", isOld)
+	apakahLama := <-saluranEmailLama
+	fmt.Println("email 1 is old:", apakahLama)
 
-	isOld = <-isOldChannel
-	fmt.Println("email 2 is old:", isOld)
+	apakahLama = <-saluranEmailLama
+	fmt.Println("email 2 is old:", apakahLama)
 
-	isOld = <-isOldChannel
-	fmt.Println("email 3 is old:", isOld)
+	apakahLama = <-saluranEmailLama
+	fmt.Println("email 3 is old:", apakahLama)
 }
 
 /**
  * testFilterOldEmails menjalankan filterOldEmails untuk satu kumpulan email
  * dan mencetak garis pemisah di akhir output.
  */
-func testFilterOldEmails(emails []emailRecord) {
-	filterOldEmails(emails)
+func testFilterOldEmails(daftarEmail []emailRecord) {
+	filterOldEmails(daftarEmail)
 	fmt.Println("==========================================")
 }
 

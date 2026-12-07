@@ -22,24 +22,24 @@ type userBiller struct {
  * Charge membuat tagihan untuk pelanggan individu dengan tarif 50.0 untuk paket standar
  * dan 100.0 untuk paket pro.
  */
-func (billerInstance userBiller) Charge(targetUser individualUser) billingRecord {
-	amount := 50.0
+func (penagihPengguna userBiller) Charge(penggunaTujuan individualUser) billingRecord {
+	nominalTagihan := 50.0
 
-	if billerInstance.Plan == "pro" {
-		amount = 100.0
+	if penagihPengguna.Plan == "pro" {
+		nominalTagihan = 100.0
 	}
 
 	return billingRecord{
-		Customer: targetUser,
-		Amount:   amount,
+		Customer: penggunaTujuan,
+		Amount:   nominalTagihan,
 	}
 }
 
 /**
  * Name mengembalikan identitas nama biller pengguna beserta paketnya.
  */
-func (billerInstance userBiller) Name() string {
-	return fmt.Sprintf("%s user biller", billerInstance.Plan)
+func (penagihPengguna userBiller) Name() string {
+	return fmt.Sprintf("%s user biller", penagihPengguna.Plan)
 }
 
 /**
@@ -52,24 +52,24 @@ type organizationBiller struct {
 /**
  * Name mengembalikan identitas nama biller organisasi beserta paketnya.
  */
-func (billerInstance organizationBiller) Name() string {
-	return fmt.Sprintf("%s org biller", billerInstance.Plan)
+func (penagihOrganisasi organizationBiller) Name() string {
+	return fmt.Sprintf("%s org biller", penagihOrganisasi.Plan)
 }
 
 /**
  * Charge membuat tagihan untuk organisasi dengan tarif 2000.0 untuk paket standar
  * dan 3000.0 untuk paket pro.
  */
-func (billerInstance organizationBiller) Charge(targetOrganization organization) billingRecord {
-	amount := 2000.0
+func (penagihOrganisasi organizationBiller) Charge(organisasiTujuan organization) billingRecord {
+	nominalTagihan := 2000.0
 
-	if billerInstance.Plan == "pro" {
-		amount = 3000.0
+	if penagihOrganisasi.Plan == "pro" {
+		nominalTagihan = 3000.0
 	}
 
 	return billingRecord{
-		Customer: targetOrganization,
-		Amount:   amount,
+		Customer: organisasiTujuan,
+		Amount:   nominalTagihan,
 	}
 }
 
@@ -99,8 +99,8 @@ type individualUser struct {
 /**
  * GetBillingEmail mengembalikan alamat email milik pengguna individu.
  */
-func (targetUser individualUser) GetBillingEmail() string {
-	return targetUser.UserEmail
+func (penggunaTujuan individualUser) GetBillingEmail() string {
+	return penggunaTujuan.UserEmail
 }
 
 /**
@@ -115,18 +115,18 @@ type organization struct {
 /**
  * GetBillingEmail mendelegasikan pengambilan email penagihan kepada admin organisasi.
  */
-func (targetOrganization organization) GetBillingEmail() string {
-	return targetOrganization.Admin.GetBillingEmail()
+func (organisasiTujuan organization) GetBillingEmail() string {
+	return organisasiTujuan.Admin.GetBillingEmail()
 }
 
 /**
  * testBiller memverifikasi pembuatan tagihan menggunakan interface generik biller[CustomerType]
  * untuk tipe pelanggan spesifik secara type-safe.
  */
-func testBiller[CustomerType customer](targetBiller biller[CustomerType], targetCustomer CustomerType) {
-	fmt.Printf("Using '%s' to create a bill for '%s'\n", targetBiller.Name(), targetCustomer.GetBillingEmail())
-	createdBill := targetBiller.Charge(targetCustomer)
-	fmt.Printf("Bill created for %v dollars\n", createdBill.Amount)
+func testBiller[CustomerType customer](penagihTujuan biller[CustomerType], pelangganTujuan CustomerType) {
+	fmt.Printf("Using '%s' to create a bill for '%s'\n", penagihTujuan.Name(), pelangganTujuan.GetBillingEmail())
+	tagihanTerbuat := penagihTujuan.Charge(pelangganTujuan)
+	fmt.Printf("Bill created for %v dollars\n", tagihanTerbuat.Amount)
 	fmt.Println(" --- ")
 }
 

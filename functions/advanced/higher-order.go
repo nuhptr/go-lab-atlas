@@ -3,53 +3,53 @@ package main
 import "fmt"
 
 /**
- * getFormattedMessages menerapkan fungsi formatter ke setiap pesan di dalam slice
+ * getFormattedMessages menerapkan fungsi pemformat ke setiap pesan di dalam slice
  * sebagai contoh higher-order function yang menerima fungsi lain sebagai parameter.
  */
-func getFormattedMessages(messages []string, formatter func(string) string) []string {
-	formattedMessages := []string{}
+func getFormattedMessages(daftarPesan []string, pemformat func(string) string) []string {
+	daftarPesanTerformat := []string{}
 
-	// Memanggil fungsi formatter untuk setiap elemen pesan dan menyimpan hasilnya ke slice baru.
-	for _, message := range messages {
-		formattedMessages = append(formattedMessages, formatter(message))
+	// Memanggil fungsi pemformat untuk setiap elemen pesan dan menyimpan hasilnya ke slice baru.
+	for _, pesan := range daftarPesan {
+		daftarPesanTerformat = append(daftarPesanTerformat, pemformat(pesan))
 	}
 
-	return formattedMessages
+	return daftarPesanTerformat
 }
 
 /**
  * addSignature menambahkan tanda tangan penutup di akhir pesan.
  */
-func addSignature(message string) string {
-	return message + " Kind regards."
+func addSignature(pesan string) string {
+	return pesan + " Kind regards."
 }
 
 /**
  * addGreeting menambahkan salam pembuka di awal pesan.
  */
-func addGreeting(message string) string {
-	return "Hello! " + message
+func addGreeting(pesan string) string {
+	return "Hello! " + pesan
 }
 
 /**
- * testHigherOrder menjalankan pengujian getFormattedMessages dengan formatter tertentu
+ * testHigherOrder menjalankan pengujian getFormattedMessages dengan pemformat tertentu
  * dan mencetak perbandingan pesan asli dengan hasil formatnya.
  */
-func testHigherOrder(messages []string, formatter func(string) string) {
+func testHigherOrder(daftarPesan []string, pemformat func(string) string) {
 	// defer memastikan garis pemisah selalu dicetak saat fungsi testHigherOrder selesai.
 	defer fmt.Println("====================================")
 
-	formattedMessages := getFormattedMessages(messages, formatter)
+	daftarPesanTerformat := getFormattedMessages(daftarPesan, pemformat)
 
-	if len(formattedMessages) != len(messages) {
+	if len(daftarPesanTerformat) != len(daftarPesan) {
 		fmt.Println("The number of messages returned is incorrect.")
 
 		return
 	}
 
-	for index, message := range messages {
-		formatted := formattedMessages[index]
-		fmt.Printf(" * %s -> %s\n", message, formatted)
+	for indeks, pesan := range daftarPesan {
+		pesanTerformat := daftarPesanTerformat[indeks]
+		fmt.Printf(" * %s -> %s\n", pesan, pesanTerformat)
 	}
 }
 

@@ -6,8 +6,8 @@ import (
 )
 
 const (
-	planFree = "free"
-	planPro  = "pro"
+	paketGratis = "free"
+	paketPro    = "pro"
 )
 
 /**
@@ -15,17 +15,17 @@ const (
  * berdasarkan paket langganan pengguna, atau error jika paket tidak didukung.
  * Konsep Go: membuat slice dari array menggunakan ekspresi slicing ([:], [0:2]).
  */
-func getMessageWithRetriesForPlan(plan string) ([]string, error) {
-	allMessages := getSliceMessageWithRetries()
+func getMessageWithRetriesForPlan(paketLangganan string) ([]string, error) {
+	semuaPesan := getSliceMessageWithRetries()
 
 	// Paket pro mendapatkan seluruh elemen array sebagai slice.
-	if plan == planPro {
-		return allMessages[:], nil
+	if paketLangganan == paketPro {
+		return semuaPesan[:], nil
 	}
 
 	// Paket gratis hanya mendapatkan dua pesan pertama (indeks 0 dan 1).
-	if plan == planFree {
-		return allMessages[0:2], nil
+	if paketLangganan == paketGratis {
+		return semuaPesan[0:2], nil
 	}
 
 	// Mengembalikan slice nil dan error jika paket tidak dikenali.
@@ -50,32 +50,32 @@ func getSliceMessageWithRetries() [3]string {
  * serta menampilkan proses pengiriman atau pesan error yang terjadi.
  * Konsep Go: defer untuk pemisah output, penanganan error, dan iterasi slice.
  */
-func testMessageRetriesForPlan(recipientName string, doneAtIndex int, plan string) {
+func testMessageRetriesForPlan(namaPenerima string, indeksRespons int, paketLangganan string) {
 	// Menjamin garis pemisah selalu dicetak saat fungsi selesai dieksekusi.
 	defer fmt.Println("=====================================")
-	fmt.Printf("sending to %v...", recipientName)
+	fmt.Printf("sending to %v...", namaPenerima)
 	fmt.Println()
 
-	messages, planError := getMessageWithRetriesForPlan(plan)
-	if planError != nil {
-		fmt.Println("Error:", planError)
+	daftarPesan, galatPaket := getMessageWithRetriesForPlan(paketLangganan)
+	if galatPaket != nil {
+		fmt.Println("Error:", galatPaket)
 
 		return
 	}
 
-	for index := 0; index < len(messages); index++ {
-		messageText := messages[index]
-		fmt.Printf(`sending: "%v"`, messageText)
+	for indeks := 0; indeks < len(daftarPesan); indeks++ {
+		teksPesan := daftarPesan[indeks]
+		fmt.Printf(`sending: "%v"`, teksPesan)
 		fmt.Println()
 
 		// Hentikan pengiriman ketika penerima merespons pada indeks yang ditentukan.
-		if index == doneAtIndex {
+		if indeks == indeksRespons {
 			fmt.Println("they responded!")
 			break
 		}
 
 		// Cetak status tanpa respons jika semua pesan pada slice sudah terkirim.
-		if index == len(messages)-1 {
+		if indeks == len(daftarPesan)-1 {
 			fmt.Println("no response")
 		}
 	}
@@ -86,8 +86,8 @@ func testMessageRetriesForPlan(recipientName string, doneAtIndex int, plan strin
  * untuk paket gratis, pro, dan paket tidak valid.
  */
 func runSlicesExercise() {
-	testMessageRetriesForPlan("Ozgur", 3, planFree)
-	testMessageRetriesForPlan("Jeff", 3, planPro)
-	testMessageRetriesForPlan("Sally", 2, planPro)
+	testMessageRetriesForPlan("Ozgur", 3, paketGratis)
+	testMessageRetriesForPlan("Jeff", 3, paketPro)
+	testMessageRetriesForPlan("Sally", 2, paketPro)
 	testMessageRetriesForPlan("Sally", 3, "no plan")
 }

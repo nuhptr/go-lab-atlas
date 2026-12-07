@@ -19,45 +19,45 @@ type directoryUser struct {
  * dengan nama sebagai kunci, atau mengembalikan error jika panjang keduanya berbeda.
  * Konsep Go: inisialisasi map dengan make(map[string]directoryUser) dan pengisian key-value.
  */
-func getUserMap(names []string, phoneNumbers []int) (map[string]directoryUser, error) {
+func getUserMap(daftarNama []string, daftarNomorTelepon []int) (map[string]directoryUser, error) {
 	// Mengalokasikan map kosong agar siap diisi tanpa panic nil map.
-	users := make(map[string]directoryUser)
+	petaPengguna := make(map[string]directoryUser)
 
-	if len(names) != len(phoneNumbers) {
+	if len(daftarNama) != len(daftarNomorTelepon) {
 		return nil, errors.New("invalid sizes")
 	}
 
-	for index := range names {
-		name := names[index]
+	for indeks := range daftarNama {
+		namaPengguna := daftarNama[indeks]
 		// Menyimpan struct directoryUser ke dalam map menggunakan nama sebagai kunci.
-		users[name] = directoryUser{
-			name:        name,
-			phoneNumber: phoneNumbers[index],
+		petaPengguna[namaPengguna] = directoryUser{
+			name:        namaPengguna,
+			phoneNumber: daftarNomorTelepon[indeks],
 		}
 	}
 
-	return users, nil
+	return petaPengguna, nil
 }
 
 /**
  * testGetUserMap menguji pembuatan map pengguna dan mencetak setiap entri
  * sesuai urutan slice nama, atau menampilkan error jika ukuran input tidak cocok.
  */
-func testGetUserMap(names []string, phoneNumbers []int) {
+func testGetUserMap(daftarNama []string, daftarNomorTelepon []int) {
 	fmt.Println("Creating map...")
 	defer fmt.Println("====================================")
 
-	users, mapError := getUserMap(names, phoneNumbers)
-	if mapError != nil {
-		fmt.Println(mapError)
+	petaPengguna, galatPeta := getUserMap(daftarNama, daftarNomorTelepon)
+	if galatPeta != nil {
+		fmt.Println(galatPeta)
 
 		return
 	}
 
-	for _, name := range names {
-		fmt.Printf("key: %v, value:\n", name)
-		fmt.Println(" - name:", users[name].name)
-		fmt.Println(" - number:", users[name].phoneNumber)
+	for _, namaPengguna := range daftarNama {
+		fmt.Printf("key: %v, value:\n", namaPengguna)
+		fmt.Println(" - name:", petaPengguna[namaPengguna].name)
+		fmt.Println(" - number:", petaPengguna[namaPengguna].phoneNumber)
 	}
 }
 

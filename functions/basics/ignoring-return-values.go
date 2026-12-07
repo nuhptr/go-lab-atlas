@@ -16,6 +16,6 @@ func getNames() (string, string) {
  */
 func runIgnoringReturnValuesExercise() {
 	// Blank identifier (_) membuang nilai nama belakang agar tidak memicu error unused variable.
-	firstName, _ := getNames()
-	fmt.Println("Welcome to Textio,", firstName)
+	namaDepan, _ := getNames()
+	fmt.Println("Welcome to Textio,", namaDepan)
 }

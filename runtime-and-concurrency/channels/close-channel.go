@@ -6,52 +6,52 @@ import (
 )
 
 /**
- * countReports menjumlahkan seluruh angka laporan yang masuk melalui sentCountChannel
- * hingga channel ditutup oleh pengirim (ditandai dengan isOpen == false).
+ * countReports menjumlahkan seluruh angka laporan yang masuk melalui saluranJumlahLaporan
+ * hingga channel ditutup oleh pengirim (ditandai dengan masihTerbuka == false).
  */
-func countReports(sentCountChannel chan int) int {
-	totalReports := 0
+func countReports(saluranJumlahLaporan chan int) int {
+	totalLaporan := 0
 
 	for {
 		// Menggunakan comma-ok idiom untuk mendeteksi apakah channel sudah ditutup.
-		sentCount, isOpen := <-sentCountChannel
-		if !isOpen {
+		jumlahTerkirim, masihTerbuka := <-saluranJumlahLaporan
+		if !masihTerbuka {
 			break
 		}
 
-		totalReports += sentCount
+		totalLaporan += jumlahTerkirim
 	}
 
-	return totalReports
+	return totalLaporan
 }
 
 /**
- * sendReports mengirim jumlah laporan per batch ke reportChannel lalu memanggil close()
+ * sendReports mengirim jumlah laporan per batch ke saluranLaporan lalu memanggil close()
  * setelah seluruh batch terkirim agar penerima tahu tidak ada data lagi.
  */
-func sendReports(batchCount int, reportChannel chan int) {
-	for index := 0; index < batchCount; index++ {
-		reportCount := index*23 + 32%17
-		reportChannel <- reportCount
-		fmt.Printf("Sent batch of %v reports\n", reportCount)
+func sendReports(jumlahBatch int, saluranLaporan chan int) {
+	for indeks := 0; indeks < jumlahBatch; indeks++ {
+		jumlahLaporan := indeks*23 + 32%17
+		saluranLaporan <- jumlahLaporan
+		fmt.Printf("Sent batch of %v reports\n", jumlahLaporan)
 		time.Sleep(time.Millisecond * 15)
 	}
 
 	// Hanya pengirim yang seharusnya menutup channel setelah seluruh data selesai dikirim.
-	close(reportChannel)
+	close(saluranLaporan)
 }
 
 /**
  * testCountReports menjalankan goroutine pengirim laporan dan menghitung total laporan
  * hingga channel ditutup.
  */
-func testCountReports(batchCount int) {
-	sentCountChannel := make(chan int)
-	go sendReports(batchCount, sentCountChannel)
+func testCountReports(jumlahBatch int) {
+	saluranJumlahLaporan := make(chan int)
+	go sendReports(jumlahBatch, saluranJumlahLaporan)
 
 	fmt.Println("Start counting...")
-	totalReports := countReports(sentCountChannel)
-	fmt.Printf("%v reports sent!\n", totalReports)
+	totalLaporan := countReports(saluranJumlahLaporan)
+	fmt.Printf("%v reports sent!\n", totalLaporan)
 	fmt.Println("========================")
 }
 

@@ -17,17 +17,17 @@ type authenticationInfo struct {
  * dan password milik receiver authenticationInfo.
  * Konsep Go: method dengan value receiver pada struct.
  */
-func (authentication authenticationInfo) getBasicAuth() string {
+func (dataAutentikasi authenticationInfo) getBasicAuth() string {
 	// Menggabungkan field milik receiver menjadi format header Basic Auth.
-	return "Authorization: Basic " + authentication.username + ":" + authentication.password
+	return "Authorization: Basic " + dataAutentikasi.username + ":" + dataAutentikasi.password
 }
 
 /**
  * testAuthenticationInfo memanggil method getBasicAuth dan mencetak hasilnya.
  * Konsep Go: pemanggilan method pada instance struct.
  */
-func testAuthenticationInfo(authentication authenticationInfo) {
-	fmt.Println(authentication.getBasicAuth())
+func testAuthenticationInfo(dataAutentikasi authenticationInfo) {
+	fmt.Println(dataAutentikasi.getBasicAuth())
 	fmt.Println("====================================")
 }
 

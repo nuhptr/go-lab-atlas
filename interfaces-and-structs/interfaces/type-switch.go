@@ -9,13 +9,13 @@ import (
  * interface switchExpense menggunakan type switch yang lebih ringkas.
  * Konsep Go: type switch (switch nilai := interfaceValue.(type)) untuk menangani banyak tipe konkret.
  */
-func getSwitchExpenseReport(expenseItem switchExpense) (string, float64) {
-	// Type switch memeriksa tipe konkret di balik interface dan langsung mengikatnya ke typedExpense.
-	switch typedExpense := expenseItem.(type) {
+func getSwitchExpenseReport(dataPengeluaran switchExpense) (string, float64) {
+	// Type switch memeriksa tipe konkret di balik interface dan langsung mengikatnya ke pengeluaranBertipe.
+	switch pengeluaranBertipe := dataPengeluaran.(type) {
 	case switchEmail:
-		return typedExpense.toAddress, typedExpense.cost()
+		return pengeluaranBertipe.toAddress, pengeluaranBertipe.cost()
 	case switchSMS:
-		return typedExpense.toPhoneNumber, typedExpense.cost()
+		return pengeluaranBertipe.toPhoneNumber, pengeluaranBertipe.cost()
 	default:
 		return "", 0.0
 	}
@@ -25,31 +25,31 @@ func getSwitchExpenseReport(expenseItem switchExpense) (string, float64) {
  * cost menghitung biaya pengiriman email berdasarkan status langganan dan panjang pesan.
  * Konsep Go: implementasi interface switchExpense pada struct switchEmail.
  */
-func (emailExpense switchEmail) cost() float64 {
-	if !emailExpense.isSubscribed {
-		return float64(len(emailExpense.body)) * .05
+func (pengeluaranEmail switchEmail) cost() float64 {
+	if !pengeluaranEmail.isSubscribed {
+		return float64(len(pengeluaranEmail.body)) * .05
 	}
 
-	return float64(len(emailExpense.body)) * .01
+	return float64(len(pengeluaranEmail.body)) * .01
 }
 
 /**
  * cost menghitung biaya pengiriman SMS berdasarkan status langganan dan panjang pesan.
  * Konsep Go: implementasi interface switchExpense pada struct switchSMS.
  */
-func (smsExpense switchSMS) cost() float64 {
-	if !smsExpense.isSubscribed {
-		return float64(len(smsExpense.body)) * .1
+func (pengeluaranSMS switchSMS) cost() float64 {
+	if !pengeluaranSMS.isSubscribed {
+		return float64(len(pengeluaranSMS.body)) * .1
 	}
 
-	return float64(len(smsExpense.body)) * .03
+	return float64(len(pengeluaranSMS.body)) * .03
 }
 
 /**
  * cost mengembalikan biaya nol untuk pengeluaran yang tidak dikenali.
  * Konsep Go: implementasi interface switchExpense pada struct kosong.
  */
-func (invalidExpense switchInvalidExpense) cost() float64 {
+func (pengeluaranTidakValid switchInvalidExpense) cost() float64 {
 	return 0.0
 }
 
@@ -93,8 +93,8 @@ type switchInvalidExpense struct{}
  * pengeluaran berdasarkan rata-rata jumlah pesan per tahun.
  * Konsep Go: operasi berbasis interface tanpa perlu mengetahui tipe konkretnya.
  */
-func estimateSwitchYearlyCost(expenseItem switchExpense, averageMessagesPerYear int) float64 {
-	return expenseItem.cost() * float64(averageMessagesPerYear)
+func estimateSwitchYearlyCost(dataPengeluaran switchExpense, rataRataPesanPerTahun int) float64 {
+	return dataPengeluaran.cost() * float64(rataRataPesanPerTahun)
 }
 
 /**
@@ -102,15 +102,15 @@ func estimateSwitchYearlyCost(expenseItem switchExpense, averageMessagesPerYear 
  * getSwitchExpenseReport dan type switch.
  * Konsep Go: type switch tanpa variabel pengikat saat hanya jenis tipenya yang dibutuhkan.
  */
-func testTypeSwitch(expenseItem switchExpense) {
-	address, totalCost := getSwitchExpenseReport(expenseItem)
+func testTypeSwitch(dataPengeluaran switchExpense) {
+	alamatTujuan, totalBiaya := getSwitchExpenseReport(dataPengeluaran)
 
-	switch expenseItem.(type) {
+	switch dataPengeluaran.(type) {
 	case switchEmail:
-		fmt.Printf("Report: The email going to %s will cost: %.2f\n", address, totalCost)
+		fmt.Printf("Report: The email going to %s will cost: %.2f\n", alamatTujuan, totalBiaya)
 		fmt.Println("====================================")
 	case switchSMS:
-		fmt.Printf("Report: The sms going to %s will cost: %.2f\n", address, totalCost)
+		fmt.Printf("Report: The sms going to %s will cost: %.2f\n", alamatTujuan, totalBiaya)
 		fmt.Println("====================================")
 	default:
 		fmt.Println("Report: Invalid expense")

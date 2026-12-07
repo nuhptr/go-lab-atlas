@@ -6,25 +6,25 @@ import "fmt"
  * addEmailsToQueue memasukkan seluruh daftar email ke dalam buffered channel
  * berkapasitas sesuai panjang slice sehingga pengiriman tidak memblokir meski belum ada pembaca.
  */
-func addEmailsToQueue(emails []string) chan string {
-	// Membuat buffered channel dengan kapasitas len(emails) agar semua email langsung muat di buffer.
-	emailsToSendChannel := make(chan string, len(emails))
+func addEmailsToQueue(daftarEmail []string) chan string {
+	// Membuat buffered channel dengan kapasitas len(daftarEmail) agar semua email langsung muat di buffer.
+	saluranAntreanEmail := make(chan string, len(daftarEmail))
 
-	for _, emailContent := range emails {
-		emailsToSendChannel <- emailContent
+	for _, isiEmail := range daftarEmail {
+		saluranAntreanEmail <- isiEmail
 	}
 
-	return emailsToSendChannel
+	return saluranAntreanEmail
 }
 
 /**
- * sendQueuedEmails membaca sejumlah batchSize pesan email dari channel antrean
+ * sendQueuedEmails membaca sejumlah ukuranBatch pesan email dari channel antrean
  * dan menampilkannya sebagai simulasi pengiriman.
  */
-func sendQueuedEmails(batchSize int, emailChannel chan string) {
-	for index := 0; index < batchSize; index++ {
-		emailContent := <-emailChannel
-		fmt.Println("Sending email:", emailContent)
+func sendQueuedEmails(ukuranBatch int, saluranEmail chan string) {
+	for indeks := 0; indeks < ukuranBatch; indeks++ {
+		isiEmail := <-saluranEmail
+		fmt.Println("Sending email:", isiEmail)
 	}
 }
 
@@ -32,11 +32,11 @@ func sendQueuedEmails(batchSize int, emailChannel chan string) {
  * testBufferedEmailQueue menguji proses memasukkan email ke buffered channel
  * lalu mengirim seluruh antrean secara berurutan.
  */
-func testBufferedEmailQueue(emails ...string) {
-	fmt.Printf("Adding %v emails to queue...\n", len(emails))
-	emailChannel := addEmailsToQueue(emails)
+func testBufferedEmailQueue(daftarEmail ...string) {
+	fmt.Printf("Adding %v emails to queue...\n", len(daftarEmail))
+	saluranEmail := addEmailsToQueue(daftarEmail)
 	fmt.Println("Sending emails...")
-	sendQueuedEmails(len(emails), emailChannel)
+	sendQueuedEmails(len(daftarEmail), saluranEmail)
 	fmt.Println("==========================================")
 }
 

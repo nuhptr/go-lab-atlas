@@ -8,9 +8,9 @@ import "fmt"
  */
 func runStronglyTypedExercise() {
 	// Deklarasi variabel secara eksplisit dengan tipe string (strongly typed).
-	var username string = "Doris"
-	var password string = "s3cr3t"
+	var namaPengguna string = "Doris"
+	var kataSandi string = "s3cr3t"
 
-	// Operator + menggabungkan dua string menjadi satu teks "username:password".
-	fmt.Println("Authorization: Basic", username+":"+password)
+	// Operator + menggabungkan dua string menjadi satu teks "namaPengguna:kataSandi".
+	fmt.Println("Authorization: Basic", namaPengguna+":"+kataSandi)
 }

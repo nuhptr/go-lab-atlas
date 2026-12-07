@@ -8,12 +8,12 @@ import "fmt"
  */
 func runComputedConstantExercise() {
 	// Konstanta dasar yang nilainya sudah diketahui saat compile-time.
-	const secondsInMinute int = 60
-	const minutesInHour int = 60
+	const detikDalamMenit int = 60
+	const menitDalamJam int = 60
 
 	// Konstanta boleh dihitung dari operasi antar konstanta lain karena nilainya tetap pasti saat kompilasi.
-	const secondInHour int = secondsInMinute * minutesInHour
+	const detikDalamJam int = detikDalamMenit * menitDalamJam
 
 	// Menampilkan nilai dari konstanta yang telah didefinisikan.
-	fmt.Println("Seconds in an hour:", secondInHour)
+	fmt.Println("Seconds in an hour:", detikDalamJam)
 }

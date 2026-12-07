@@ -16,35 +16,35 @@ type email struct {
  * setMessage memperbarui isi pesan pada instance email asli secara langsung.
  * Konsep Go: pointer receiver (*email) diperlukan agar perubahan field bertahan setelah method selesai.
  */
-func (currentEmail *email) setMessage(newMessage string) {
+func (surelSaatIni *email) setMessage(pesanBaru string) {
 	// Go melakukan dereference otomatis pada struct pointer saat mengakses field.
-	currentEmail.message = newMessage
+	surelSaatIni.message = pesanBaru
 }
 
 /**
  * print menampilkan seluruh field struct email ke output standar tanpa mengubah datanya.
  * Konsep Go: value receiver (email) cocok untuk operasi baca saja (read-only).
  */
-func (currentEmail email) print() {
-	fmt.Println("message:", currentEmail.message)
-	fmt.Println("fromAddress:", currentEmail.fromAddress)
-	fmt.Println("toAddress:", currentEmail.toAddress)
+func (surelSaatIni email) print() {
+	fmt.Println("message:", surelSaatIni.message)
+	fmt.Println("fromAddress:", surelSaatIni.fromAddress)
+	fmt.Println("toAddress:", surelSaatIni.toAddress)
 }
 
 /**
  * testEmailPointerReceiver menampilkan isi email sebelum dan sesudah pemanggilan
  * setMessage untuk membuktikan mutasi field melalui pointer receiver.
  */
-func testEmailPointerReceiver(currentEmail *email, newMessage string) {
+func testEmailPointerReceiver(surelSaatIni *email, pesanBaru string) {
 	fmt.Println("-- before --")
-	currentEmail.print()
+	surelSaatIni.print()
 	fmt.Println("-- end before --")
 
 	// Memanggil method pointer receiver untuk mengganti isi draft pesan.
-	currentEmail.setMessage(newMessage)
+	surelSaatIni.setMessage(pesanBaru)
 
 	fmt.Println("-- after --")
-	currentEmail.print()
+	surelSaatIni.print()
 	fmt.Println("-- end after --")
 	fmt.Println("==========================")
 }

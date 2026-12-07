@@ -6,15 +6,15 @@ import "fmt"
  * getLastItem mengambil elemen terakhir dari slice bertipe generik ItemType.
  * Jika slice kosong, fungsi mengembalikan zero value dari tipe ItemType tanpa panic.
  */
-func getLastItem[ItemType any](items []ItemType) ItemType {
-	if len(items) == 0 {
+func getLastItem[ItemType any](daftarItem []ItemType) ItemType {
+	if len(daftarItem) == 0 {
 		// Mendeklarasikan zero value untuk tipe generik ItemType saat slice kosong.
-		var zeroValue ItemType
+		var nilaiKosong ItemType
 
-		return zeroValue
+		return nilaiKosong
 	}
 
-	return items[len(items)-1]
+	return daftarItem[len(daftarItem)-1]
 }
 
 /**
@@ -40,15 +40,15 @@ type paymentItem struct {
  * testGetLastItem menampilkan seluruh elemen slice beserta elemen terakhir yang dihasilkan
  * oleh fungsi generik getLastItem.
  */
-func testGetLastItem[ItemType any](items []ItemType, description string) {
-	lastItem := getLastItem(items)
-	fmt.Printf("Getting last %v from slice of length: %v\n", description, len(items))
+func testGetLastItem[ItemType any](daftarItem []ItemType, deskripsiItem string) {
+	itemTerakhir := getLastItem(daftarItem)
+	fmt.Printf("Getting last %v from slice of length: %v\n", deskripsiItem, len(daftarItem))
 
-	for index, item := range items {
-		fmt.Printf("Item #%v: %v\n", index+1, item)
+	for indeks, itemSaatIni := range daftarItem {
+		fmt.Printf("Item #%v: %v\n", indeks+1, itemSaatIni)
 	}
 
-	fmt.Printf("Last item in list: %v\n", lastItem)
+	fmt.Printf("Last item in list: %v\n", itemTerakhir)
 	fmt.Println(" --- ")
 }
 

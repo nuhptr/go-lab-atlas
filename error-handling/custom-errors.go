@@ -18,22 +18,22 @@ type divideError struct {
  * secara implisit memenuhi interface bawaan error di Go.
  * Konsep Go: implementasi method Error() string pada tipe kustom.
  */
-func (divisionError divideError) Error() string {
-	return fmt.Sprintf("can not divide %v by zero", divisionError.dividend)
+func (galatPembagian divideError) Error() string {
+	return fmt.Sprintf("can not divide %v by zero", galatPembagian.dividend)
 }
 
 /**
- * divideWithCustomError membagi dividend dengan divisor dan mengembalikan
- * divideError jika divisor bernilai nol.
+ * divideWithCustomError membagi angkaDibagi dengan pembagi dan mengembalikan
+ * divideError jika pembagi bernilai nol.
  * Konsep Go: mengembalikan struct custom error sebagai tipe interface error.
  */
-func divideWithCustomError(dividend, divisor float64) (float64, error) {
+func divideWithCustomError(angkaDibagi, pembagi float64) (float64, error) {
 	// Jika pembagi bernilai nol, kembalikan struct divideError yang memenuhi interface error.
-	if divisor == 0 {
-		return 0, divideError{dividend: dividend}
+	if pembagi == 0 {
+		return 0, divideError{dividend: angkaDibagi}
 	}
 
-	return dividend / divisor, nil
+	return angkaDibagi / pembagi, nil
 }
 
 /**
@@ -41,19 +41,19 @@ func divideWithCustomError(dividend, divisor float64) (float64, error) {
  * mencetak hasil pembagian atau pesan error kustomnya.
  * Konsep Go: fmt.Println otomatis memanggil method Error() ketika menerima nilai bertipe error.
  */
-func testCustomDivideError(dividend, divisor float64) {
+func testCustomDivideError(angkaDibagi, pembagi float64) {
 	defer fmt.Println("====================================")
 
-	fmt.Printf("Dividing %.2f by %.2f ...\n", dividend, divisor)
+	fmt.Printf("Dividing %.2f by %.2f ...\n", angkaDibagi, pembagi)
 
-	quotient, divisionError := divideWithCustomError(dividend, divisor)
-	if divisionError != nil {
-		fmt.Println(divisionError)
+	hasilBagi, galatPembagian := divideWithCustomError(angkaDibagi, pembagi)
+	if galatPembagian != nil {
+		fmt.Println(galatPembagian)
 
 		return
 	}
 
-	fmt.Printf("Quotient: %.2f\n", quotient)
+	fmt.Printf("Quotient: %.2f\n", hasilBagi)
 }
 
 /**

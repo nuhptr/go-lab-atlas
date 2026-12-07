@@ -9,20 +9,20 @@ import (
  * menjumlahkan total biayanya jika kedua pengiriman berhasil tanpa error.
  * Konsep Go: idiomatic error handling dengan pengecekan nilai error segera setelah pemanggilan fungsi.
  */
-func sendSMSToCouple(messageToCustomer, messageToSpouse string) (float64, error) {
+func sendSMSToCouple(pesanUntukPelanggan, pesanUntukPasangan string) (float64, error) {
 	// Mengirim pesan ke pelanggan dan langsung memeriksa error sebelum melanjutkan.
-	customerCost, customerSendError := sendSingleSMS(messageToCustomer)
-	if customerSendError != nil {
-		return 0.0, customerSendError
+	biayaPelanggan, galatPengirimanPelanggan := sendSingleSMS(pesanUntukPelanggan)
+	if galatPengirimanPelanggan != nil {
+		return 0.0, galatPengirimanPelanggan
 	}
 
 	// Mengirim pesan ke pasangan dan meneruskan error jika pengiriman gagal.
-	spouseCost, spouseSendError := sendSingleSMS(messageToSpouse)
-	if spouseSendError != nil {
-		return 0, spouseSendError
+	biayaPasangan, galatPengirimanPasangan := sendSingleSMS(pesanUntukPasangan)
+	if galatPengirimanPasangan != nil {
+		return 0, galatPengirimanPasangan
 	}
 
-	return spouseCost + customerCost, nil
+	return biayaPasangan + biayaPelanggan, nil
 }
 
 /**
@@ -30,16 +30,16 @@ func sendSMSToCouple(messageToCustomer, messageToSpouse string) (float64, error)
  * dan mengembalikan biaya pengiriman atau error jika melebihi batas.
  * Konsep Go: fungsi dengan multiple return values (hasil, error) dan fmt.Errorf.
  */
-func sendSingleSMS(message string) (float64, error) {
-	const maximumTextLength = 25
-	const costPerCharacter = .0002
+func sendSingleSMS(isiPesan string) (float64, error) {
+	const panjangTeksMaksimum = 25
+	const biayaPerKarakter = .0002
 
 	// Mengembalikan error terformat apabila panjang teks melampaui batas maksimum.
-	if len(message) > maximumTextLength {
-		return 0.0, fmt.Errorf("can't send texts over %v characters", maximumTextLength)
+	if len(isiPesan) > panjangTeksMaksimum {
+		return 0.0, fmt.Errorf("can't send texts over %v characters", panjangTeksMaksimum)
 	}
 
-	return costPerCharacter * float64(len(message)), nil
+	return biayaPerKarakter * float64(len(isiPesan)), nil
 }
 
 /**
@@ -47,21 +47,21 @@ func sendSingleSMS(message string) (float64, error) {
  * biaya atau pesan error yang terjadi.
  * Konsep Go: penggunaan defer untuk selalu mencetak pemisah di akhir eksekusi fungsi.
  */
-func testSendSMSToCouple(messageToCustomer, messageToSpouse string) {
+func testSendSMSToCouple(pesanUntukPelanggan, pesanUntukPasangan string) {
 	// defer memastikan garis pemisah tetap dicetak baik saat berhasil maupun saat return lebih awal karena error.
 	defer fmt.Println("========")
 
-	fmt.Println("Message for customer:", messageToCustomer)
-	fmt.Println("Message for spouse:", messageToSpouse)
+	fmt.Println("Message for customer:", pesanUntukPelanggan)
+	fmt.Println("Message for spouse:", pesanUntukPasangan)
 
-	totalCost, sendError := sendSMSToCouple(messageToCustomer, messageToSpouse)
-	if sendError != nil {
-		fmt.Println("Error:", sendError)
+	totalBiaya, galatPengiriman := sendSMSToCouple(pesanUntukPelanggan, pesanUntukPasangan)
+	if galatPengiriman != nil {
+		fmt.Println("Error:", galatPengiriman)
 
 		return
 	}
 
-	fmt.Printf("Total cost: $%.4f\n", totalCost)
+	fmt.Printf("Total cost: $%.4f\n", totalBiaya)
 }
 
 /**

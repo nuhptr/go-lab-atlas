@@ -10,22 +10,22 @@ import (
  * logMessages memantau dua channel (email dan SMS) secara bersamaan menggunakan statement select
  * dan mencatat setiap pesan yang tiba lebih dulu hingga salah satu channel ditutup.
  */
-func logMessages(emailChannel, smsChannel chan string) {
+func logMessages(saluranEmail, saluranSms chan string) {
 	for {
 		// Statement select menunggu secara bersamaan sampai salah satu channel siap dibaca.
 		select {
-		case emailMessage, isOpen := <-emailChannel:
-			if !isOpen {
+		case pesanEmail, masihTerbuka := <-saluranEmail:
+			if !masihTerbuka {
 				return
 			}
 
-			logEmailMessage(emailMessage)
-		case smsMessage, isOpen := <-smsChannel:
-			if !isOpen {
+			logEmailMessage(pesanEmail)
+		case pesanSms, masihTerbuka := <-saluranSms:
+			if !masihTerbuka {
 				return
 			}
 
-			logSmsMessage(smsMessage)
+			logSmsMessage(pesanSms)
 		}
 	}
 }
@@ -33,67 +33,67 @@ func logMessages(emailChannel, smsChannel chan string) {
 /**
  * logSmsMessage mencetak pesan SMS yang diterima ke terminal.
  */
-func logSmsMessage(smsMessage string) {
-	fmt.Println("SMS:", smsMessage)
+func logSmsMessage(pesanSms string) {
+	fmt.Println("SMS:", pesanSms)
 }
 
 /**
  * logEmailMessage mencetak pesan email yang diterima ke terminal.
  */
-func logEmailMessage(emailMessage string) {
-	fmt.Println("Email:", emailMessage)
+func logEmailMessage(pesanEmail string) {
+	fmt.Println("Email:", pesanEmail)
 }
 
 /**
  * sendToLogger mensimulasikan pengiriman SMS dan email secara asinkron dengan jeda acak
  * menggunakan generator angka acak deterministik, lalu menutup kedua channel setelah selesai.
  */
-func sendToLogger(smsMessages, emailMessages []string, randomGenerator *rand.Rand) (chan string, chan string) {
-	smsChannel := make(chan string)
-	emailChannel := make(chan string)
+func sendToLogger(daftarPesanSms, daftarPesanEmail []string, penghasilAcak *rand.Rand) (chan string, chan string) {
+	saluranSms := make(chan string)
+	saluranEmail := make(chan string)
 
 	go func() {
-		for index := 0; index < len(smsMessages) && index < len(emailMessages); index++ {
-			doneChannel := make(chan struct{})
-			smsText := smsMessages[index]
-			emailText := emailMessages[index]
-			smsDelay := time.Millisecond * time.Duration(randomGenerator.Intn(50))
-			emailDelay := time.Millisecond * time.Duration(randomGenerator.Intn(50))
+		for indeks := 0; indeks < len(daftarPesanSms) && indeks < len(daftarPesanEmail); indeks++ {
+			saluranSelesai := make(chan struct{})
+			teksSms := daftarPesanSms[indeks]
+			teksEmail := daftarPesanEmail[indeks]
+			jedaSms := time.Millisecond * time.Duration(penghasilAcak.Intn(50))
+			jedaEmail := time.Millisecond * time.Duration(penghasilAcak.Intn(50))
 
 			go func() {
-				time.Sleep(smsDelay)
-				smsChannel <- smsText
-				doneChannel <- struct{}{}
+				time.Sleep(jedaSms)
+				saluranSms <- teksSms
+				saluranSelesai <- struct{}{}
 			}()
 
 			go func() {
-				time.Sleep(emailDelay)
-				emailChannel <- emailText
-				doneChannel <- struct{}{}
+				time.Sleep(jedaEmail)
+				saluranEmail <- teksEmail
+				saluranSelesai <- struct{}{}
 			}()
 
 			// Menunggu kedua pengiriman pada iterasi saat ini selesai sebelum lanjut ke pasangan berikutnya.
-			<-doneChannel
-			<-doneChannel
+			<-saluranSelesai
+			<-saluranSelesai
 			time.Sleep(5 * time.Millisecond)
 		}
 
-		close(smsChannel)
-		close(emailChannel)
+		close(saluranSms)
+		close(saluranEmail)
 	}()
 
-	return smsChannel, emailChannel
+	return saluranSms, saluranEmail
 }
 
 /**
  * testLogMessages menghubungkan produser pesan SMS/email dengan logMessages
  * untuk mendemonstrasikan multiplexing channel memakai select.
  */
-func testLogMessages(smsMessages []string, emailMessages []string, randomGenerator *rand.Rand) {
+func testLogMessages(daftarPesanSms []string, daftarPesanEmail []string, penghasilAcak *rand.Rand) {
 	fmt.Println("Starting...")
 
-	smsChannel, emailChannel := sendToLogger(smsMessages, emailMessages, randomGenerator)
-	logMessages(emailChannel, smsChannel)
+	saluranSms, saluranEmail := sendToLogger(daftarPesanSms, daftarPesanEmail, penghasilAcak)
+	logMessages(saluranEmail, saluranSms)
 	fmt.Println("===============================")
 }
 
@@ -103,7 +103,7 @@ func testLogMessages(smsMessages []string, emailMessages []string, randomGenerat
  */
 func runSelectChannelExercise() {
 	// Menggunakan rand.New dengan seed tetap agar urutan pengujian deterministik tanpa fungsi deprecated.
-	randomGenerator := rand.New(rand.NewSource(0))
+	penghasilAcak := rand.New(rand.NewSource(0))
 
 	testLogMessages(
 		[]string{
@@ -118,7 +118,7 @@ func runSelectChannelExercise() {
 			"What are you doing?",
 			"I can't believe you've done this.",
 		},
-		randomGenerator,
+		penghasilAcak,
 	)
 
 	testLogMessages(
@@ -132,6 +132,6 @@ func runSelectChannelExercise() {
 			"I hate this band",
 			"Can you believe this song?",
 		},
-		randomGenerator,
+		penghasilAcak,
 	)
 }

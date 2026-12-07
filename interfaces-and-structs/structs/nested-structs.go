@@ -29,24 +29,24 @@ type nestedMessageUser struct {
  * nama dan nomor telepon pengirim maupun penerima tidak bernilai kosong (zero value).
  * Konsep Go: akses field bertingkat (chained dot access) dan guard clause.
  */
-func canSendNestedMessage(messagePayload nestedMessageToSend) bool {
+func canSendNestedMessage(dataPesan nestedMessageToSend) bool {
 	// Memeriksa apakah nomor penerima masih bernilai zero value (0).
-	if messagePayload.recipient.number == 0 {
+	if dataPesan.recipient.number == 0 {
 		return false
 	}
 
 	// Memeriksa apakah nomor pengirim masih bernilai zero value (0).
-	if messagePayload.sender.number == 0 {
+	if dataPesan.sender.number == 0 {
 		return false
 	}
 
 	// Memeriksa apakah nama penerima masih bernilai zero value (string kosong).
-	if messagePayload.recipient.name == "" {
+	if dataPesan.recipient.name == "" {
 		return false
 	}
 
 	// Memeriksa apakah nama pengirim masih bernilai zero value (string kosong).
-	if messagePayload.sender.name == "" {
+	if dataPesan.sender.name == "" {
 		return false
 	}
 
@@ -57,18 +57,18 @@ func canSendNestedMessage(messagePayload nestedMessageToSend) bool {
  * testNestedMessage mencetak detail pengiriman pesan beserta status validasinya.
  * Konsep Go: kombinasi pemformatan raw string literal dan percabangan if-else.
  */
-func testNestedMessage(messagePayload nestedMessageToSend) {
+func testNestedMessage(dataPesan nestedMessageToSend) {
 	fmt.Printf(`sending "%s" from %s (%v) to %s (%v)...`,
-		messagePayload.message,
-		messagePayload.sender.name,
-		messagePayload.sender.number,
-		messagePayload.recipient.name,
-		messagePayload.recipient.number,
+		dataPesan.message,
+		dataPesan.sender.name,
+		dataPesan.sender.number,
+		dataPesan.recipient.name,
+		dataPesan.recipient.number,
 	)
 	fmt.Println()
 
 	// Menentukan status pengiriman berdasarkan hasil validasi field bersarang.
-	if canSendNestedMessage(messagePayload) {
+	if canSendNestedMessage(dataPesan) {
 		fmt.Println("...sent!")
 	} else {
 		fmt.Println("...can't send message")

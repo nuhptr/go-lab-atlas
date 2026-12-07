@@ -7,9 +7,9 @@ import "fmt"
  * Fungsi ini digunakan pada latihan pengenalan pengembangan lokal untuk
  * memverifikasi bahwa lingkungan Go dan perintah go run berjalan dengan benar.
  */
-func printServerStatus(message string) {
+func printServerStatus(pesanStatus string) {
 	// Menampilkan teks status server ke output standar.
-	fmt.Println(message)
+	fmt.Println(pesanStatus)
 }
 
 /**

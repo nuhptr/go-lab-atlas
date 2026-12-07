@@ -9,22 +9,22 @@ import (
  * sendEmailAsync mensimulasikan pengiriman email secara asinkron dengan meluncurkan
  * goroutine terpisah untuk menunggu konfirmasi penerimaan tanpa memblokir pemanggil.
  */
-func sendEmailAsync(message string) {
+func sendEmailAsync(pesanEmail string) {
 	// Goroutine berjalan konkuren sehingga cetak "Email sent" langsung dieksekusi lebih dulu.
 	go func() {
 		time.Sleep(time.Millisecond * 25)
-		fmt.Printf("Email received: '%s'\n", message)
+		fmt.Printf("Email received: '%s'\n", pesanEmail)
 	}()
 
-	fmt.Printf("Email sent: '%s'\n", message)
+	fmt.Printf("Email sent: '%s'\n", pesanEmail)
 }
 
 /**
  * testSendEmailAsync menjalankan sendEmailAsync dan memberi jeda singkat agar
  * goroutine penerima sempat mencetak pesan sebelum pemisah dicetak.
  */
-func testSendEmailAsync(message string) {
-	sendEmailAsync(message)
+func testSendEmailAsync(pesanEmail string) {
+	sendEmailAsync(pesanEmail)
 	time.Sleep(time.Millisecond * 60)
 	fmt.Println("========================")
 }

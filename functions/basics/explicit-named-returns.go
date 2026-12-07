@@ -7,23 +7,23 @@ import "fmt"
  * mendemonstrasikan return implisit (naked return) dibandingkan return eksplisit
  * pada fungsi yang memiliki named return values.
  */
-func yearsUntilEventsImplicit(age int) (yearsUntilAdult, yearsUntilDrinking, yearsUntilCarRental int) {
-	yearsUntilAdult = 18 - age
+func yearsUntilEventsImplicit(usia int) (sisaTahunMenujuDewasa, sisaTahunMenujuUsiaMinum, sisaTahunMenujuSewaMobil int) {
+	sisaTahunMenujuDewasa = 18 - usia
 
-	if yearsUntilAdult < 0 {
-		yearsUntilAdult = 0
+	if sisaTahunMenujuDewasa < 0 {
+		sisaTahunMenujuDewasa = 0
 	}
 
-	yearsUntilDrinking = 21 - age
+	sisaTahunMenujuUsiaMinum = 21 - usia
 
-	if yearsUntilDrinking < 0 {
-		yearsUntilDrinking = 0
+	if sisaTahunMenujuUsiaMinum < 0 {
+		sisaTahunMenujuUsiaMinum = 0
 	}
 
-	yearsUntilCarRental = 25 - age
+	sisaTahunMenujuSewaMobil = 25 - usia
 
-	if yearsUntilCarRental < 0 {
-		yearsUntilCarRental = 0
+	if sisaTahunMenujuSewaMobil < 0 {
+		sisaTahunMenujuSewaMobil = 0
 	}
 
 	// Return implisit (naked return) mengembalikan nilai variabel named return tanpa menulis ulang namanya.
@@ -34,12 +34,12 @@ func yearsUntilEventsImplicit(age int) (yearsUntilAdult, yearsUntilDrinking, yea
  * testExplicitNamedReturns menjalankan pengujian yearsUntilEventsImplicit untuk
  * memverifikasi hasil kembalian implisit dari named return values.
  */
-func testExplicitNamedReturns(age int) {
-	fmt.Println("Age:", age)
-	yearsUntilAdult, yearsUntilDrinking, yearsUntilCarRental := yearsUntilEventsImplicit(age)
-	fmt.Println("You are an adult in", yearsUntilAdult, "years")
-	fmt.Println("You can drink in", yearsUntilDrinking, "years")
-	fmt.Println("You can rent a car in", yearsUntilCarRental, "years")
+func testExplicitNamedReturns(usia int) {
+	fmt.Println("Age:", usia)
+	sisaTahunMenujuDewasa, sisaTahunMenujuUsiaMinum, sisaTahunMenujuSewaMobil := yearsUntilEventsImplicit(usia)
+	fmt.Println("You are an adult in", sisaTahunMenujuDewasa, "years")
+	fmt.Println("You can drink in", sisaTahunMenujuUsiaMinum, "years")
+	fmt.Println("You can rent a car in", sisaTahunMenujuSewaMobil, "years")
 	fmt.Println("====================================")
 }
 

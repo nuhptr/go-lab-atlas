@@ -6,17 +6,17 @@ import (
 )
 
 /**
- * divideWithErrorsPackage membagi dividend dengan divisor dan membuat error
+ * divideWithErrorsPackage membagi angkaDibagi dengan pembagi dan membuat error
  * sederhana menggunakan errors.New apabila pembagi bernilai nol.
  * Konsep Go: penggunaan paket standar errors (errors.New) untuk membuat error statis.
  */
-func divideWithErrorsPackage(dividend, divisor float64) (float64, error) {
+func divideWithErrorsPackage(angkaDibagi, pembagi float64) (float64, error) {
 	// Menggunakan errors.New saat pesan error bersifat statis tanpa perlu pemformatan dinamis.
-	if divisor == 0 {
+	if pembagi == 0 {
 		return 0, errors.New("no dividing by 0")
 	}
 
-	return dividend / divisor, nil
+	return angkaDibagi / pembagi, nil
 }
 
 /**
@@ -24,19 +24,19 @@ func divideWithErrorsPackage(dividend, divisor float64) (float64, error) {
  * hasil atau pesan kesalahannya.
  * Konsep Go: pengecekan nilai error sebelum menggunakan hasil komputasi.
  */
-func testErrorsPackageDivide(dividend, divisor float64) {
+func testErrorsPackageDivide(angkaDibagi, pembagi float64) {
 	defer fmt.Println("====================================")
 
-	fmt.Printf("Dividing %.2f by %.2f ...\n", dividend, divisor)
+	fmt.Printf("Dividing %.2f by %.2f ...\n", angkaDibagi, pembagi)
 
-	quotient, divisionError := divideWithErrorsPackage(dividend, divisor)
-	if divisionError != nil {
-		fmt.Println(divisionError)
+	hasilBagi, galatPembagian := divideWithErrorsPackage(angkaDibagi, pembagi)
+	if galatPembagian != nil {
+		fmt.Println(galatPembagian)
 
 		return
 	}
 
-	fmt.Printf("Quotient: %.2f\n", quotient)
+	fmt.Printf("Quotient: %.2f\n", hasilBagi)
 }
 
 /**

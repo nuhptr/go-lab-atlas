@@ -9,66 +9,66 @@ import (
  * playPingPong mengoordinasikan dua goroutine (pinger dan ponger) yang saling bertukar
  * sinyal melalui dua unbuffered channel hingga seluruh putaran selesai.
  */
-func playPingPong(pingCount int) {
-	pingChannel := make(chan struct{})
-	pongChannel := make(chan struct{})
+func playPingPong(jumlahPing int) {
+	saluranPing := make(chan struct{})
+	saluranPong := make(chan struct{})
 
 	// Menjalankan ponger di goroutine terpisah agar siap membalas setiap sinyal ping.
-	go runPonger(pingChannel, pongChannel)
-	runPinger(pingChannel, pongChannel, pingCount)
+	go runPonger(saluranPing, saluranPong)
+	runPinger(saluranPing, saluranPong, jumlahPing)
 }
 
 /**
- * runPinger mengirim sejumlah pingCount sinyal ke pingChannel dengan jeda eksponensial,
- * menutup pingChannel setelah selesai, lalu membaca seluruh balasan dari pongChannel.
+ * runPinger mengirim sejumlah jumlahPing sinyal ke saluranPing dengan jeda eksponensial,
+ * menutup saluranPing setelah selesai, lalu membaca seluruh balasan dari saluranPong.
  */
-func runPinger(pingChannel, pongChannel chan struct{}, pingCount int) {
+func runPinger(saluranPing, saluranPong chan struct{}, jumlahPing int) {
 	go func() {
-		sleepDuration := 10 * time.Millisecond
+		durasiJeda := 10 * time.Millisecond
 
-		for index := 0; index < pingCount; index++ {
-			fmt.Println("ping", index, "sent")
-			pingChannel <- struct{}{}
-			time.Sleep(sleepDuration)
-			sleepDuration *= 2
+		for indeks := 0; indeks < jumlahPing; indeks++ {
+			fmt.Println("ping", indeks, "sent")
+			saluranPing <- struct{}{}
+			time.Sleep(durasiJeda)
+			durasiJeda *= 2
 		}
 
-		close(pingChannel)
+		close(saluranPing)
 	}()
 
-	pongIndex := 0
+	indeksPong := 0
 
-	for range pongChannel {
-		fmt.Println("pong", pongIndex, "got")
-		pongIndex++
+	for range saluranPong {
+		fmt.Println("pong", indeksPong, "got")
+		indeksPong++
 	}
 
 	fmt.Println("pongs done")
 }
 
 /**
- * runPonger menerima sinyal dari pingChannel dan langsung membalas ke pongChannel
- * hingga pingChannel ditutup, lalu menutup pongChannel untuk mengakhiri permainan.
+ * runPonger menerima sinyal dari saluranPing dan langsung membalas ke saluranPong
+ * hingga saluranPing ditutup, lalu menutup saluranPong untuk mengakhiri permainan.
  */
-func runPonger(pingChannel, pongChannel chan struct{}) {
-	pingIndex := 0
+func runPonger(saluranPing, saluranPong chan struct{}) {
+	indeksPing := 0
 
-	for range pingChannel {
-		fmt.Println("ping", pingIndex, "got", "pong", pingIndex, "sent")
-		pongChannel <- struct{}{}
-		pingIndex++
+	for range saluranPing {
+		fmt.Println("ping", indeksPing, "got", "pong", indeksPing, "sent")
+		saluranPong <- struct{}{}
+		indeksPing++
 	}
 
 	fmt.Println("pings done")
-	close(pongChannel)
+	close(saluranPong)
 }
 
 /**
  * testPingPong menjalankan satu ronde permainan ping-pong dengan jumlah pantulan tertentu.
  */
-func testPingPong(pingCount int) {
+func testPingPong(jumlahPing int) {
 	fmt.Println("Starting game...")
-	playPingPong(pingCount)
+	playPingPong(jumlahPing)
 	fmt.Println("===== Game over =====")
 }
 

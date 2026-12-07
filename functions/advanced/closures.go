@@ -3,17 +3,17 @@ package main
 import "fmt"
 
 /**
- * adder membuat dan mengembalikan sebuah closure yang menyimpan akumulasi nilai sum
+ * adder membuat dan mengembalikan sebuah closure yang menyimpan akumulasi nilai totalAkumulasi
  * secara persisten di antara setiap pemanggilan fungsi.
  */
 func adder() func(int) int {
-	sum := 0
+	totalAkumulasi := 0
 
-	// Fungsi anonim ini mempertahankan referensi ke variabel sum di luar ruang lingkupnya (closure).
-	return func(amount int) int {
-		sum += amount
+	// Fungsi anonim ini mempertahankan referensi ke variabel totalAkumulasi di luar ruang lingkupnya (closure).
+	return func(jumlahTambahan int) int {
+		totalAkumulasi += jumlahTambahan
 
-		return sum
+		return totalAkumulasi
 	}
 }
 
@@ -28,14 +28,14 @@ type emailBill struct {
  * testClosures menggunakan dua closure terpisah dari adder untuk melacak jumlah
  * email terkirim serta akumulasi biayanya secara independen.
  */
-func testClosures(bills []emailBill) {
+func testClosures(daftarTagihan []emailBill) {
 	defer fmt.Println("====================================")
 
-	// Setiap pemanggilan adder() menghasilkan state sum yang terisolasi satu sama lain.
-	countAdder, costAdder := adder(), adder()
+	// Setiap pemanggilan adder() menghasilkan state totalAkumulasi yang terisolasi satu sama lain.
+	penambahJumlah, penambahBiaya := adder(), adder()
 
-	for _, bill := range bills {
-		fmt.Printf("You've sent %d emails and it has cost you %d cents\n", countAdder(1), costAdder(bill.costInPennies))
+	for _, tagihan := range daftarTagihan {
+		fmt.Printf("You've sent %d emails and it has cost you %d cents\n", penambahJumlah(1), penambahBiaya(tagihan.costInPennies))
 	}
 }
 

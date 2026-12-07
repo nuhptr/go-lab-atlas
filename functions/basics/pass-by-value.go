@@ -4,11 +4,11 @@ import "fmt"
 
 /**
  * incrementSends mengembalikan jumlah pesan terkirim yang baru setelah ditambah
- * sendsToAdd, mendemonstrasikan mekanisme pass-by-value di Go.
+ * tambahanPesan, mendemonstrasikan mekanisme pass-by-value di Go.
  */
-func incrementSends(sendsSoFar, sendsToAdd int) int {
+func incrementSends(jumlahPesanTerkirim, tambahanPesan int) int {
 	// Karena Go mengirim argumen secara salinan (pass-by-value), hasil perubahan harus dikembalikan.
-	return sendsSoFar + sendsToAdd
+	return jumlahPesanTerkirim + tambahanPesan
 }
 
 /**
@@ -16,10 +16,10 @@ func incrementSends(sendsSoFar, sendsToAdd int) int {
  * apabila hasil kembalian fungsi ditugaskan kembali ke variabel tersebut.
  */
 func runPassByValueExercise() {
-	sendsSoFar := 430
-	const sendsToAdd = 25
+	jumlahPesanTerkirim := 430
+	const tambahanPesan = 25
 
-	// Nilai kembalian dari incrementSends disimpan kembali ke sendsSoFar.
-	sendsSoFar = incrementSends(sendsSoFar, sendsToAdd)
-	fmt.Println("you've sent", sendsSoFar, "messages")
+	// Nilai kembalian dari incrementSends disimpan kembali ke jumlahPesanTerkirim.
+	jumlahPesanTerkirim = incrementSends(jumlahPesanTerkirim, tambahanPesan)
+	fmt.Println("you've sent", jumlahPesanTerkirim, "messages")
 }

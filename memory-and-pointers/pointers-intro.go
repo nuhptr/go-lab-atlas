@@ -15,19 +15,19 @@ type Message struct {
  * sendMessage mencetak nama penerima dan isi pesan dari salinan struct Message.
  * Konsep Go: pass-by-value pada parameter struct di Go.
  */
-func sendMessage(message Message) {
+func sendMessage(pesan Message) {
 	// Mengakses field struct secara langsung tanpa dereference pointer.
-	fmt.Printf("To: %v\n", message.Recipient)
-	fmt.Printf("Message: %v\n", message.Text)
+	fmt.Printf("To: %v\n", pesan.Recipient)
+	fmt.Printf("Message: %v\n", pesan.Text)
 }
 
 /**
  * testSendMessage membentuk instance Message lalu mengirimkannya ke sendMessage
  * diikuti garis pemisah output.
  */
-func testSendMessage(recipient string, text string) {
-	message := Message{Recipient: recipient, Text: text}
-	sendMessage(message)
+func testSendMessage(penerima string, isiPesan string) {
+	pesan := Message{Recipient: penerima, Text: isiPesan}
+	sendMessage(pesan)
 	fmt.Println("=====================================")
 }
 

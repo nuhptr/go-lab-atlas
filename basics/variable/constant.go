@@ -8,10 +8,10 @@ import "fmt"
  */
 func runConstantsExercise() {
 	// Kata kunci const dipakai untuk nilai tetap (immutable) dan tidak mendukung sintaks :=.
-	const premiumPlanName string = "Premium"
-	const basicPlanName string = "Basic"
+	const namaPaketPremium string = "Premium"
+	const namaPaketDasar string = "Basic"
 
 	// Menampilkan nilai dari konstanta yang telah didefinisikan.
-	fmt.Println("Premium plan name:", premiumPlanName)
-	fmt.Println("Basic plan name:", basicPlanName)
+	fmt.Println("Premium plan name:", namaPaketPremium)
+	fmt.Println("Basic plan name:", namaPaketDasar)
 }

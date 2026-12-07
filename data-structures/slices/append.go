@@ -16,35 +16,35 @@ type dailyCost struct {
  * di mana setiap indeks merepresentasikan nomor hari.
  * Konsep Go: pertumbuhan slice dinamis menggunakan fungsi bawaan append().
  */
-func getCostsByDay(costs []dailyCost) []float64 {
-	costsByDay := []float64{}
+func getCostsByDay(daftarBiaya []dailyCost) []float64 {
+	biayaPerHari := []float64{}
 
-	for index := 0; index < len(costs); index++ {
-		currentCost := costs[index]
+	for indeks := 0; indeks < len(daftarBiaya); indeks++ {
+		biayaSaatIni := daftarBiaya[indeks]
 
 		// Memperluas slice dengan nilai 0.0 sampai indeks hari tersedia.
-		for currentCost.day >= len(costsByDay) {
-			costsByDay = append(costsByDay, 0.0)
+		for biayaSaatIni.day >= len(biayaPerHari) {
+			biayaPerHari = append(biayaPerHari, 0.0)
 		}
 
 		// Menambahkan nilai biaya ke bucket hari yang sesuai.
-		costsByDay[currentCost.day] += currentCost.value
+		biayaPerHari[biayaSaatIni.day] += biayaSaatIni.value
 	}
 
-	return costsByDay
+	return biayaPerHari
 }
 
 /**
  * testCostsByDay menjalankan getCostsByDay dan menampilkan ringkasan total biaya
  * untuk setiap hari dari indeks 0 hingga hari terakhir.
  */
-func testCostsByDay(costs []dailyCost) {
-	fmt.Printf("Creating daily buckets for %v costs...\n", len(costs))
-	costsByDay := getCostsByDay(costs)
+func testCostsByDay(daftarBiaya []dailyCost) {
+	fmt.Printf("Creating daily buckets for %v costs...\n", len(daftarBiaya))
+	biayaPerHari := getCostsByDay(daftarBiaya)
 	fmt.Println("Costs by day:")
 
-	for index := 0; index < len(costsByDay); index++ {
-		fmt.Printf(" - Day %v: %.2f\n", index, costsByDay[index])
+	for indeks := 0; indeks < len(biayaPerHari); indeks++ {
+		fmt.Printf(" - Day %v: %.2f\n", indeks, biayaPerHari[indeks])
 	}
 
 	fmt.Println("===== END REPORT =====")

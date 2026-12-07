@@ -3,35 +3,36 @@ package main
 import "fmt"
 
 /**
- * printPrimes mencetak seluruh bilangan prima hingga batas maximumNumber dengan
+ * printPrimes mencetak seluruh bilangan prima hingga batas batasMaksimum dengan
  * memanfaatkan kata kunci continue dan break untuk mempercepat pengecekan faktor pembagi.
  */
-func printPrimes(maximumNumber int) {
-	// Memeriksa setiap kandidat bilangan mulai dari 2 sampai maximumNumber.
-	for candidate := 2; candidate <= maximumNumber; candidate++ {
-		if candidate == 2 {
-			fmt.Println(candidate)
+func printPrimes(batasMaksimum int) {
+	// Memeriksa setiap kandidat bilangan mulai dari 2 sampai batasMaksimum.
+	for kandidat := 2; kandidat <= batasMaksimum; kandidat++ {
+		// Tagless switch menggantikan if/else if; continue di sini tetap melompat ke iterasi for berikutnya.
+		switch {
+		case kandidat == 2:
+			fmt.Println(kandidat)
+			continue
+		case kandidat%2 == 0:
+			// Bilangan genap selain 2 pasti bukan prima, sehingga langsung dilewati.
 			continue
 		}
 
-		// Bilangan genap selain 2 pasti bukan prima, sehingga langsung dilewati dengan continue.
-		if candidate%2 == 0 {
-			continue
-		}
+		apakahPrima := true
 
-		isPrime := true
-
-		// Pengecekan pembagi cukup sampai akar kuadrat kandidat (divisor*divisor <= candidate).
-		for divisor := 3; divisor*divisor <= candidate; divisor++ {
-			if candidate%divisor == 0 {
-				isPrime = false
+		// Pengecekan pembagi cukup sampai akar kuadrat kandidat (pembagi*pembagi <= kandidat).
+		// Tetap menggunakan if agar break menghentikan for loop ini (bukan keluar dari switch).
+		for pembagi := 3; pembagi*pembagi <= kandidat; pembagi++ {
+			if kandidat%pembagi == 0 {
+				apakahPrima = false
 				// Hentikan loop bagian dalam segera setelah ditemukan faktor pembagi.
 				break
 			}
 		}
 
-		if isPrime {
-			fmt.Println(candidate)
+		if apakahPrima {
+			fmt.Println(kandidat)
 		}
 	}
 }
@@ -40,9 +41,9 @@ func printPrimes(maximumNumber int) {
  * testPrintPrimes menjalankan pengujian fungsi printPrimes untuk batas angka tertentu
  * dan mencetak pemisah antar hasil pengujian.
  */
-func testPrintPrimes(maximumNumber int) {
-	fmt.Printf("Primes up to %v:\n", maximumNumber)
-	printPrimes(maximumNumber)
+func testPrintPrimes(batasMaksimum int) {
+	fmt.Printf("Primes up to %v:\n", batasMaksimum)
+	printPrimes(batasMaksimum)
 	fmt.Println("===============================================================")
 }
 
