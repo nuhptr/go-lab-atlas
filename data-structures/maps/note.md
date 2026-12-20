@@ -6,7 +6,7 @@ Ringkasan lengkap mengenai struktur data *key-value* (`map[K]V`) di Go: cara ini
 
 `map` di Go adalah implementasi *hash table* bawaan yang memetakan kunci bertipe `K` ke nilai bertipe `V` dengan waktu pencarian rata-rata $O(1)$.
 
-Ada tiga cara umum menginisialisasi map yang siap pakai:
+Ada 3 cara umum menginisialisasi map yang siap pakai:
 
 ```go
 // 1. Menggunakan make() — umum saat ukuran awal belum pasti (seperti di maps-intro.go)
